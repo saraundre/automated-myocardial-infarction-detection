@@ -61,7 +61,7 @@ row would be the same error this report is about, so both columns are given.
 | Macro AUROC | not reported | **0.9059** | 0.9036 |
 | Within-MI AUROC | not reported | 0.8288 | **0.8520** |
 
-The two accuracy figures are not comparable, and the report returns to this in section 6. The 2022
+The two accuracy figures are not comparable, and the report returns to this in section 6 below. The 2022
 test set had been made nearly balanced across ten classes by the duplication itself, so 95.21% was
 measured against a 10% chance baseline. The rebuild's test set carries the real prior, 64.35% NORM,
 so its 82.94% is measured against a 64.35% baseline. The quantity that compares against a balanced
@@ -292,7 +292,7 @@ the correct territory above the others?
 
 ### 5.4 Results, leave-one-fold-out
 
-Full tables in [`../v2_2026/results_10fold/results.json`](../v2_2026/results_10fold/results.json).
+Full tables in [`../v2_2026/results/results.json`](../v2_2026/results/results.json).
 
 | features | rule | overall | balanced | macro AUROC | within-MI AUROC |
 |---|---|---:|---:|---:|---:|
@@ -312,7 +312,75 @@ and within 0.003 on AUROC, and ECGDeli sits slightly lower, which is expected be
 ST elevation rather than the same ST deviation. A result that survives three unrelated extraction
 programs is a property of the measurements, not of one vendor's software.
 
-### 5.5 The same architecture under a fixed split
+### 5.5 Three nested questions, because each score can be earned by an easier task
+
+A single AUROC hides which question was actually answered. The rebuild scores three levels and
+prints each beside what an easier task would earn for free. Computed by
+`localisation_levels.py` and `label_provenance.py`, for 12SL with the random forest.
+
+| class | n | siblings | within-MI AUROC | finest level | finest AUROC |
+|---|---:|---:|---:|---|---:|
+| IMI | 2,321 | 3 | 0.8299 | siblings | 0.6055 |
+| ASMI | 1,879 | 2 | 0.8713 | siblings | 0.6894 |
+| ILMI | 392 | 3 | 0.8280 | siblings | 0.7751 |
+| AMI | 289 | 2 | 0.7835 | siblings | 0.6720 |
+| ALMI | 164 | 2 | 0.8798 | siblings | 0.8463 |
+| LMI | 132 | 0 | 0.8544 | within-MI, no siblings | 0.8544 |
+| IPLMI | 50 | 3 | 0.8054 | siblings | 0.7899 |
+| IPMI | 30 | 3 | 0.7948 | siblings | 0.7460 |
+| PMI | 14 | 0 | 0.8123 | within-MI, no siblings | 0.8123 |
+
+Reading down the levels:
+
+1. **One-vs-rest over all records** gives macro 0.9059. It is contaminated: 64.4% of any rare
+   territory's negatives are normal records, so a model that separates infarction from normal
+   perfectly and localises at chance already scores about 0.82.
+2. **Within-MI**, computed on the 5,271 non-NORM records, gives 0.7835 to 0.8798 across the nine
+   territories. The NORM contamination is gone, but for a territory with a parent region the score
+   is still helped by easy comparisons: roughly half of IPMI's within-MI negatives are
+   anterior-territory records.
+3. **Within anatomical siblings** is the real localisation question, and it is where the task gets
+   hard. Seven of the nine territories have siblings, and their scores run 0.6055 to 0.8463.
+   Telling inferior from its three inferior-group siblings is the hardest at 0.6055.
+
+The honest summary of this project's localisation ability is that third column, not the first.
+
+### 5.6 The five-region grouping, which is the better-posed task
+
+The ten classes are PTB-XL statement codes, and IPLMI and IPMI overlap anatomically with IMI and
+PMI. Grouping into five anatomical regions asks a cleaner question, and scores better.
+
+| features | rule | overall | balanced | macro AUROC |
+|---|---|---:|---:|---:|
+| majority baseline | predicts NORM | 0.6435 | 0.2000 | 0.500 |
+| **12sl** | **rf** | **0.8677** | 0.4770 | 0.9049 |
+| 12sl | rf_bal | 0.8564 | 0.4974 | 0.9080 |
+| unig | rf | 0.8647 | 0.4727 | 0.9042 |
+| **unig** | **rf_bal** | 0.8532 | **0.5067** | **0.9105** |
+| ecgdeli | rf | 0.8343 | 0.4426 | 0.8843 |
+| ecgdeli | rf_bal | 0.8247 | 0.4671 | 0.8934 |
+
+Balanced accuracy of 0.5067 against a 0.2000 floor, with macro AUROC 0.9105, is the strongest
+honest result in this project. It is reported as a differently-posed question and not as an
+improvement on the ten-way number, because collapsing classes makes any task easier and a reader
+should not be invited to compare the two directly.
+
+### 5.7 What the ten-fold protocol costs
+
+Testing on all ten folds buys 14 PMI records instead of 2. It also has a price, and the rebuild
+measures it instead of leaving it unstated.
+
+PTB-XL's canonical protocol tests on folds 9 and 10 only. Of the 14,787 records here, **3,626
+(24.5%) were never validated by a human, every one of them was recorded on a single device, and
+folds 9 and 10 contain none of them.** So eight of the ten test folds carry labels no human
+checked, and that gap is confounded with one recording device.
+
+`label_provenance.py` re-scores the same out-of-fold predictions on the 11,161 validated records
+only, so the cost of the choice can be read rather than argued about. The ten-fold protocol is
+still the right call for a task whose rarest class has 14 examples, but it is a trade and not a
+free improvement.
+
+### 5.8 The same architecture under a fixed split
 
 The tables above use classical models. They establish what the 36 measurements support, but they
 cannot say what the 2022 *network* scores once the split is fixed, and that is the question a
@@ -392,12 +460,19 @@ fixed is what the `grouped` arm measures.
   and the gap between them is the decision rule. Both hold across three independent extraction
   programs.
 - The 2022 convolutional stack cannot combine features, by construction and by direct test.
+- Telling a territory from its anatomical siblings scores 0.6055 to 0.8463 AUROC across the seven
+  territories that have siblings, well below the 0.9059 that one-vs-rest reports for the same
+  model. The easier framings of this task are worth 0.1 to 0.3 AUROC for free.
+- Grouping the ten statement codes into five anatomical regions gives 0.5067 balanced accuracy
+  against a 0.2000 floor and 0.9105 macro AUROC.
+- 3,626 of the 14,787 records (24.5%) carry labels no human validated, all recorded on one device,
+  and PTB-XL's canonical folds 9 and 10 contain none of them.
 
 **Not established.**
 
 - The 2022 network's true accuracy. The model was never saved, the seed was never recorded, and
   the training log is a continuation of unknown length. It cannot be recovered, only rebuilt and
-  retrained, which is what section 5.5 does and which answers a related but different question.
+  retrained, which is what section 5.8 does and which answers a related but different question.
 - How much of the residual is beat-level leakage. The committed arrays carry no identifiers, so
   this is unmeasurable from them and every corrected number derived from them is an upper bound.
 - Whether 82.94% is good. No clinical benchmark is cited here, and the ten-class task as defined is
@@ -417,10 +492,19 @@ python analysis/leakage_proof.py
 # What the split change does to a fixed classical model.
 python analysis/honest_split.py
 
-# The ten-fold evaluation behind section 5.4.
+# The ten-fold evaluation behind section 5.4. This also writes the out-of-fold
+# probability arrays into results/, which the next three scripts read, so it has
+# to run before them.
 python v2_2026/src/evaluate.py --task fine
+python v2_2026/src/evaluate.py --task coarse     # the five regions, section 5.6
 
-# The 2022 architecture under each condition. Hours on a CPU.
+python v2_2026/src/localisation_levels.py        # the nested AUROCs, section 5.5
+python v2_2026/src/label_provenance.py           # the validated-only rescoring, section 5.7
+python v2_2026/src/confusion.py
+python v2_2026/src/make_figures.py
+
+# The 2022 architecture under each condition. Hours on a CPU. Writes
+# results_neural/, kept separate so it cannot be confused with the above.
 python v2_2026/src/train_arms.py control
 python v2_2026/src/train_arms.py clean
 ```

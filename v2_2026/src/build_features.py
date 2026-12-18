@@ -3,7 +3,7 @@ Build the 2022 feature design from PTB-XL+ reference extractions.
 
 My 2022 project hand-extracted 36 morphological features -- Q-wave amplitude,
 T-wave amplitude and ST deviation, over 12 leads -- with neurokit2, at beat
-level, and evaluated them on a split that leaked (see ../../audit_artifact).
+level, and evaluated them on a split that leaked (see ../../analysis).
 
 PTB-XL+ (Strodthoff et al. 2023, published after that project) ships the same
 three quantities computed by three independent, validated programs, harmonised

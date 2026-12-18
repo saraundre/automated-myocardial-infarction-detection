@@ -97,7 +97,12 @@ from model_2022 import (  # noqa: E402
 )
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-RESULTS = os.path.join(HERE, "..", "results")
+# The neural arms write to their own directory. `results/` belongs to the
+# classical pipeline, where evaluate.py writes the out-of-fold probability
+# arrays that confusion.py, localisation_levels.py, label_provenance.py and
+# make_figures.py all read. Mixing the two would mean one script's output
+# silently became another's input.
+RESULTS = os.path.join(HERE, "..", "results_neural")
 ARRAYS_2022 = os.path.join(HERE, "..", "..", "v1_2022", "committed_arrays")
 # The committed copy inside this repository, so a fresh clone runs without
 # anything outside it. build_features.py can regenerate it from PTB-XL+.

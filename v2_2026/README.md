@@ -99,12 +99,31 @@ these arms.
 
 ## Reproducing
 
+The classical scripts form a chain, and the order matters: `evaluate.py` writes the out-of-fold
+probability arrays into `results/`, and four other scripts read them from there.
+
 ```
 pip install -r ../requirements.txt
-python src/model_2022.py                 # self-check on the port
-python src/evaluate.py --task fine       # the headline table
-python src/train_arms.py control         # hours
+
+python src/model_2022.py                  # self-check on the port, seconds
+python src/evaluate.py --task fine        # writes results/results.json AND the oof_proba_*.npy
+python src/evaluate.py --task coarse      # the five-region grouping
+python src/localisation_levels.py         # needs the oof_proba arrays from the step above
+python src/label_provenance.py            # same
+python src/confusion.py
+python src/make_figures.py
+
+python src/train_arms.py control          # hours; writes results_neural/
 ```
 
-`features.npz` is committed, so `evaluate.py` runs without a PhysioNet download. `build_features.py`
-is included so the matrix can be rebuilt from source if anyone wants to check it.
+The committed `results/*.json` are the outputs of that chain, so the tables can be checked without
+running anything. The `oof_proba_*.npy` arrays are not committed, because they are derived and
+`evaluate.py` regenerates them in minutes; that is why the four scripts above need it to run first.
+
+`features.npz` is committed, so `evaluate.py` runs without a PhysioNet download.
+`build_features.py` is included so the matrix can be rebuilt from source if anyone wants to check
+it.
+
+Two directories, deliberately separate. `results/` is the classical ten-fold pipeline.
+`results_neural/` is the 2022 architecture retrained. Keeping them apart stops one script's output
+from silently becoming another's input.

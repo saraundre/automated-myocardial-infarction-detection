@@ -121,8 +121,10 @@ v2_2026/                The rebuild.
   src/train_arms.py     That architecture trained under three conditions.
   src/evaluate.py       The ten-fold classical evaluation behind the table above.
   src/build_features.py How the feature matrix was assembled, and from where.
-  results_10fold/       Full per-class tables with exact intervals.
-  results/              Per-epoch training curves for each arm.
+  results/              The ten-fold tables: per-class recalls with exact intervals,
+                        the five-region grouping, the three nested AUROC levels,
+                        and the human-validated-only rescoring.
+  results_neural/       Per-epoch training curves for each neural arm.
 
 analysis/               What separates the two versions.
   leakage_proof.py      The ten-second check. Reads only the 2022 arrays.
