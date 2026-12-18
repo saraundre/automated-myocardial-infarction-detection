@@ -1,0 +1,95 @@
+{
+  "ptbxl_records_total": 21837,
+  "ptbxl_patients_total": 18885,
+  "labelling_rule": "first key of scp_codes (reproduces the 2022 pipeline)",
+  "subset_records": 14813,
+  "subset_patients": 13287,
+  "class_counts": {
+    "NORM": 9528,
+    "IMI": 2329,
+    "ASMI": 1883,
+    "ILMI": 393,
+    "AMI": 290,
+    "ALMI": 164,
+    "LMI": 132,
+    "IPLMI": 50,
+    "IPMI": 30,
+    "PMI": 14
+  },
+  "st_definitions": {
+    "12sl": "ST_Amp  = ST amplitude at the J-point",
+    "unig": "ST_Amp  = ST amplitude at the J-point",
+    "ecgdeli": "ST_Elev = ST elevation/depression from multiple Gaussian fits (DIFFERENT definition)"
+  },
+  "per_extractor": {
+    "12sl": {
+      "file_rows": 21799,
+      "subset_records_absent": 26,
+      "absent_by_class": {
+        "NORM": 12,
+        "IMI": 8,
+        "ASMI": 4,
+        "ILMI": 1,
+        "AMI": 1
+      },
+      "nan_cell_pct": 0.0,
+      "rows_any_nan_pct": 0.0,
+      "exact_zero_cell_pct_by_quantity": {
+        "Q_Amp": 63.21,
+        "T_Amp": 3.89,
+        "ST": 5.83
+      }
+    },
+    "unig": {
+      "file_rows": 21795,
+      "subset_records_absent": 26,
+      "absent_by_class": {
+        "NORM": 12,
+        "IMI": 8,
+        "ASMI": 4,
+        "ILMI": 1,
+        "AMI": 1
+      },
+      "nan_cell_pct": 0.0079,
+      "rows_any_nan_pct": 0.0609,
+      "exact_zero_cell_pct_by_quantity": {
+        "Q_Amp": 61.79,
+        "T_Amp": 0.06,
+        "ST": 2.57
+      }
+    },
+    "ecgdeli": {
+      "file_rows": 21799,
+      "subset_records_absent": 26,
+      "absent_by_class": {
+        "NORM": 12,
+        "IMI": 8,
+        "ASMI": 4,
+        "ILMI": 1,
+        "AMI": 1
+      },
+      "nan_cell_pct": 5.4958,
+      "rows_any_nan_pct": 16.4875,
+      "exact_zero_cell_pct_by_quantity": {
+        "Q_Amp": 1.06,
+        "T_Amp": 1.4,
+        "ST": 1.52
+      }
+    }
+  },
+  "common_records": 14787,
+  "common_patients": 13273,
+  "common_class_counts": {
+    "NORM": 9516,
+    "IMI": 2321,
+    "ASMI": 1879,
+    "ILMI": 392,
+    "AMI": 289,
+    "ALMI": 164,
+    "LMI": 132,
+    "IPLMI": 50,
+    "IPMI": 30,
+    "PMI": 14
+  },
+  "dropped_vs_subset": 26
+}

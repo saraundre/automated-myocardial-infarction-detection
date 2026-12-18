@@ -1,0 +1,1068 @@
+{
+  "n_records": 14787,
+  "n_validated": 11161,
+  "pct_validated": 75.5,
+  "unvalidated_all_one_device": [
+    "CS100    3"
+  ],
+  "per_class": {
+    "NORM": {
+      "n": 9516,
+      "validated": 7838,
+      "unvalidated": 1678,
+      "in_canonical_folds_9_10": 1919
+    },
+    "IMI": {
+      "n": 2321,
+      "validated": 1322,
+      "unvalidated": 999,
+      "in_canonical_folds_9_10": 460
+    },
+    "ASMI": {
+      "n": 1879,
+      "validated": 1323,
+      "unvalidated": 556,
+      "in_canonical_folds_9_10": 378
+    },
+    "ILMI": {
+      "n": 392,
+      "validated": 191,
+      "unvalidated": 201,
+      "in_canonical_folds_9_10": 73
+    },
+    "AMI": {
+      "n": 289,
+      "validated": 234,
+      "unvalidated": 55,
+      "in_canonical_folds_9_10": 60
+    },
+    "ALMI": {
+      "n": 164,
+      "validated": 82,
+      "unvalidated": 82,
+      "in_canonical_folds_9_10": 31
+    },
+    "LMI": {
+      "n": 132,
+      "validated": 102,
+      "unvalidated": 30,
+      "in_canonical_folds_9_10": 29
+    },
+    "IPLMI": {
+      "n": 50,
+      "validated": 33,
+      "unvalidated": 17,
+      "in_canonical_folds_9_10": 10
+    },
+    "IPMI": {
+      "n": 30,
+      "validated": 24,
+      "unvalidated": 6,
+      "in_canonical_folds_9_10": 7
+    },
+    "PMI": {
+      "n": 14,
+      "validated": 12,
+      "unvalidated": 2,
+      "in_canonical_folds_9_10": 3
+    }
+  },
+  "conditions": {
+    "12sl_rf_bal": {
+      "all": {
+        "IMI": {
+          "n": 2321,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8733,
+          "auroc_siblings": 0.6794,
+          "n_compared_against": 2793,
+          "finest": 0.6794,
+          "finest_level": "siblings"
+        },
+        "ASMI": {
+          "n": 1879,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8846,
+          "auroc_siblings": 0.7023,
+          "n_compared_against": 2332,
+          "finest": 0.7023,
+          "finest_level": "siblings"
+        },
+        "ILMI": {
+          "n": 392,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8459,
+          "auroc_siblings": 0.7774,
+          "n_compared_against": 2793,
+          "finest": 0.7774,
+          "finest_level": "siblings"
+        },
+        "AMI": {
+          "n": 289,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8253,
+          "auroc_siblings": 0.7279,
+          "n_compared_against": 2332,
+          "finest": 0.7279,
+          "finest_level": "siblings"
+        },
+        "ALMI": {
+          "n": 164,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.9101,
+          "auroc_siblings": 0.8828,
+          "n_compared_against": 2332,
+          "finest": 0.8828,
+          "finest_level": "siblings"
+        },
+        "LMI": {
+          "n": 132,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.8977,
+          "finest": 0.8977,
+          "finest_level": "within_mi (no siblings)"
+        },
+        "IPLMI": {
+          "n": 50,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8244,
+          "auroc_siblings": 0.8162,
+          "n_compared_against": 2793,
+          "finest": 0.8162,
+          "finest_level": "siblings"
+        },
+        "IPMI": {
+          "n": 30,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8158,
+          "auroc_siblings": 0.7625,
+          "n_compared_against": 2793,
+          "finest": 0.7625,
+          "finest_level": "siblings"
+        },
+        "PMI": {
+          "n": 14,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.7911,
+          "finest": 0.7911,
+          "finest_level": "within_mi (no siblings)"
+        }
+      },
+      "validated_only": {
+        "IMI": {
+          "n": 1322,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8705,
+          "auroc_siblings": 0.671,
+          "n_compared_against": 1570,
+          "finest": 0.671,
+          "finest_level": "siblings"
+        },
+        "ASMI": {
+          "n": 1323,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8589,
+          "auroc_siblings": 0.672,
+          "n_compared_against": 1639,
+          "finest": 0.672,
+          "finest_level": "siblings"
+        },
+        "ILMI": {
+          "n": 191,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8244,
+          "auroc_siblings": 0.741,
+          "n_compared_against": 1570,
+          "finest": 0.741,
+          "finest_level": "siblings"
+        },
+        "AMI": {
+          "n": 234,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8023,
+          "auroc_siblings": 0.7073,
+          "n_compared_against": 1639,
+          "finest": 0.7073,
+          "finest_level": "siblings"
+        },
+        "ALMI": {
+          "n": 82,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8883,
+          "auroc_siblings": 0.8666,
+          "n_compared_against": 1639,
+          "finest": 0.8666,
+          "finest_level": "siblings"
+        },
+        "LMI": {
+          "n": 102,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.8868,
+          "finest": 0.8868,
+          "finest_level": "within_mi (no siblings)"
+        },
+        "IPLMI": {
+          "n": 33,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8037,
+          "auroc_siblings": 0.7915,
+          "n_compared_against": 1570,
+          "finest": 0.7915,
+          "finest_level": "siblings"
+        },
+        "IPMI": {
+          "n": 24,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8221,
+          "auroc_siblings": 0.7625,
+          "n_compared_against": 1570,
+          "finest": 0.7625,
+          "finest_level": "siblings"
+        },
+        "PMI": {
+          "n": 12,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.7527,
+          "finest": 0.7527,
+          "finest_level": "within_mi (no siblings)"
+        }
+      }
+    },
+    "12sl_rf": {
+      "all": {
+        "IMI": {
+          "n": 2321,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8299,
+          "auroc_siblings": 0.6055,
+          "n_compared_against": 2793,
+          "finest": 0.6055,
+          "finest_level": "siblings"
+        },
+        "ASMI": {
+          "n": 1879,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8713,
+          "auroc_siblings": 0.6894,
+          "n_compared_against": 2332,
+          "finest": 0.6894,
+          "finest_level": "siblings"
+        },
+        "ILMI": {
+          "n": 392,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.828,
+          "auroc_siblings": 0.7751,
+          "n_compared_against": 2793,
+          "finest": 0.7751,
+          "finest_level": "siblings"
+        },
+        "AMI": {
+          "n": 289,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.7835,
+          "auroc_siblings": 0.672,
+          "n_compared_against": 2332,
+          "finest": 0.672,
+          "finest_level": "siblings"
+        },
+        "ALMI": {
+          "n": 164,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8798,
+          "auroc_siblings": 0.8463,
+          "n_compared_against": 2332,
+          "finest": 0.8463,
+          "finest_level": "siblings"
+        },
+        "LMI": {
+          "n": 132,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.8544,
+          "finest": 0.8544,
+          "finest_level": "within_mi (no siblings)"
+        },
+        "IPLMI": {
+          "n": 50,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8054,
+          "auroc_siblings": 0.7899,
+          "n_compared_against": 2793,
+          "finest": 0.7899,
+          "finest_level": "siblings"
+        },
+        "IPMI": {
+          "n": 30,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.7948,
+          "auroc_siblings": 0.746,
+          "n_compared_against": 2793,
+          "finest": 0.746,
+          "finest_level": "siblings"
+        },
+        "PMI": {
+          "n": 14,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.8123,
+          "finest": 0.8123,
+          "finest_level": "within_mi (no siblings)"
+        }
+      },
+      "validated_only": {
+        "IMI": {
+          "n": 1322,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.824,
+          "auroc_siblings": 0.602,
+          "n_compared_against": 1570,
+          "finest": 0.602,
+          "finest_level": "siblings"
+        },
+        "ASMI": {
+          "n": 1323,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8457,
+          "auroc_siblings": 0.6688,
+          "n_compared_against": 1639,
+          "finest": 0.6688,
+          "finest_level": "siblings"
+        },
+        "ILMI": {
+          "n": 191,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8105,
+          "auroc_siblings": 0.7478,
+          "n_compared_against": 1570,
+          "finest": 0.7478,
+          "finest_level": "siblings"
+        },
+        "AMI": {
+          "n": 234,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.7673,
+          "auroc_siblings": 0.6651,
+          "n_compared_against": 1639,
+          "finest": 0.6651,
+          "finest_level": "siblings"
+        },
+        "ALMI": {
+          "n": 82,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.852,
+          "auroc_siblings": 0.8217,
+          "n_compared_against": 1639,
+          "finest": 0.8217,
+          "finest_level": "siblings"
+        },
+        "LMI": {
+          "n": 102,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.8435,
+          "finest": 0.8435,
+          "finest_level": "within_mi (no siblings)"
+        },
+        "IPLMI": {
+          "n": 33,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.7854,
+          "auroc_siblings": 0.7697,
+          "n_compared_against": 1570,
+          "finest": 0.7697,
+          "finest_level": "siblings"
+        },
+        "IPMI": {
+          "n": 24,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.7938,
+          "auroc_siblings": 0.7398,
+          "n_compared_against": 1570,
+          "finest": 0.7398,
+          "finest_level": "siblings"
+        },
+        "PMI": {
+          "n": 12,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.7809,
+          "finest": 0.7809,
+          "finest_level": "within_mi (no siblings)"
+        }
+      }
+    },
+    "ecgdeli_rf_bal": {
+      "all": {
+        "IMI": {
+          "n": 2321,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8379,
+          "auroc_siblings": 0.6175,
+          "n_compared_against": 2793,
+          "finest": 0.6175,
+          "finest_level": "siblings"
+        },
+        "ASMI": {
+          "n": 1879,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8759,
+          "auroc_siblings": 0.7474,
+          "n_compared_against": 2332,
+          "finest": 0.7474,
+          "finest_level": "siblings"
+        },
+        "ILMI": {
+          "n": 392,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8238,
+          "auroc_siblings": 0.7526,
+          "n_compared_against": 2793,
+          "finest": 0.7526,
+          "finest_level": "siblings"
+        },
+        "AMI": {
+          "n": 289,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8312,
+          "auroc_siblings": 0.7575,
+          "n_compared_against": 2332,
+          "finest": 0.7575,
+          "finest_level": "siblings"
+        },
+        "ALMI": {
+          "n": 164,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8743,
+          "auroc_siblings": 0.848,
+          "n_compared_against": 2332,
+          "finest": 0.848,
+          "finest_level": "siblings"
+        },
+        "LMI": {
+          "n": 132,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.8097,
+          "finest": 0.8097,
+          "finest_level": "within_mi (no siblings)"
+        },
+        "IPLMI": {
+          "n": 50,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.87,
+          "auroc_siblings": 0.8663,
+          "n_compared_against": 2793,
+          "finest": 0.8663,
+          "finest_level": "siblings"
+        },
+        "IPMI": {
+          "n": 30,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8675,
+          "auroc_siblings": 0.8349,
+          "n_compared_against": 2793,
+          "finest": 0.8349,
+          "finest_level": "siblings"
+        },
+        "PMI": {
+          "n": 14,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.8774,
+          "finest": 0.8774,
+          "finest_level": "within_mi (no siblings)"
+        }
+      },
+      "validated_only": {
+        "IMI": {
+          "n": 1322,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8282,
+          "auroc_siblings": 0.5944,
+          "n_compared_against": 1570,
+          "finest": 0.5944,
+          "finest_level": "siblings"
+        },
+        "ASMI": {
+          "n": 1323,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8537,
+          "auroc_siblings": 0.7268,
+          "n_compared_against": 1639,
+          "finest": 0.7268,
+          "finest_level": "siblings"
+        },
+        "ILMI": {
+          "n": 191,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8169,
+          "auroc_siblings": 0.7409,
+          "n_compared_against": 1570,
+          "finest": 0.7409,
+          "finest_level": "siblings"
+        },
+        "AMI": {
+          "n": 234,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8208,
+          "auroc_siblings": 0.7526,
+          "n_compared_against": 1639,
+          "finest": 0.7526,
+          "finest_level": "siblings"
+        },
+        "ALMI": {
+          "n": 82,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8711,
+          "auroc_siblings": 0.8551,
+          "n_compared_against": 1639,
+          "finest": 0.8551,
+          "finest_level": "siblings"
+        },
+        "LMI": {
+          "n": 102,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.7781,
+          "finest": 0.7781,
+          "finest_level": "within_mi (no siblings)"
+        },
+        "IPLMI": {
+          "n": 33,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.852,
+          "auroc_siblings": 0.8465,
+          "n_compared_against": 1570,
+          "finest": 0.8465,
+          "finest_level": "siblings"
+        },
+        "IPMI": {
+          "n": 24,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8637,
+          "auroc_siblings": 0.8329,
+          "n_compared_against": 1570,
+          "finest": 0.8329,
+          "finest_level": "siblings"
+        },
+        "PMI": {
+          "n": 12,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.8578,
+          "finest": 0.8578,
+          "finest_level": "within_mi (no siblings)"
+        }
+      }
+    },
+    "ecgdeli_rf": {
+      "all": {
+        "IMI": {
+          "n": 2321,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.7485,
+          "auroc_siblings": 0.5086,
+          "n_compared_against": 2793,
+          "finest": 0.5086,
+          "finest_level": "siblings"
+        },
+        "ASMI": {
+          "n": 1879,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8643,
+          "auroc_siblings": 0.7217,
+          "n_compared_against": 2332,
+          "finest": 0.7217,
+          "finest_level": "siblings"
+        },
+        "ILMI": {
+          "n": 392,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.7914,
+          "auroc_siblings": 0.7411,
+          "n_compared_against": 2793,
+          "finest": 0.7411,
+          "finest_level": "siblings"
+        },
+        "AMI": {
+          "n": 289,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.7746,
+          "auroc_siblings": 0.666,
+          "n_compared_against": 2332,
+          "finest": 0.666,
+          "finest_level": "siblings"
+        },
+        "ALMI": {
+          "n": 164,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8411,
+          "auroc_siblings": 0.8161,
+          "n_compared_against": 2332,
+          "finest": 0.8161,
+          "finest_level": "siblings"
+        },
+        "LMI": {
+          "n": 132,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.7214,
+          "finest": 0.7214,
+          "finest_level": "within_mi (no siblings)"
+        },
+        "IPLMI": {
+          "n": 50,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.7997,
+          "auroc_siblings": 0.8004,
+          "n_compared_against": 2793,
+          "finest": 0.8004,
+          "finest_level": "siblings"
+        },
+        "IPMI": {
+          "n": 30,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8527,
+          "auroc_siblings": 0.825,
+          "n_compared_against": 2793,
+          "finest": 0.825,
+          "finest_level": "siblings"
+        },
+        "PMI": {
+          "n": 14,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.7527,
+          "finest": 0.7527,
+          "finest_level": "within_mi (no siblings)"
+        }
+      },
+      "validated_only": {
+        "IMI": {
+          "n": 1322,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.7357,
+          "auroc_siblings": 0.4912,
+          "n_compared_against": 1570,
+          "finest": 0.4912,
+          "finest_level": "siblings"
+        },
+        "ASMI": {
+          "n": 1323,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8411,
+          "auroc_siblings": 0.7026,
+          "n_compared_against": 1639,
+          "finest": 0.7026,
+          "finest_level": "siblings"
+        },
+        "ILMI": {
+          "n": 191,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.7789,
+          "auroc_siblings": 0.7244,
+          "n_compared_against": 1570,
+          "finest": 0.7244,
+          "finest_level": "siblings"
+        },
+        "AMI": {
+          "n": 234,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.7619,
+          "auroc_siblings": 0.6629,
+          "n_compared_against": 1639,
+          "finest": 0.6629,
+          "finest_level": "siblings"
+        },
+        "ALMI": {
+          "n": 82,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8307,
+          "auroc_siblings": 0.8124,
+          "n_compared_against": 1639,
+          "finest": 0.8124,
+          "finest_level": "siblings"
+        },
+        "LMI": {
+          "n": 102,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.6974,
+          "finest": 0.6974,
+          "finest_level": "within_mi (no siblings)"
+        },
+        "IPLMI": {
+          "n": 33,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.7539,
+          "auroc_siblings": 0.7568,
+          "n_compared_against": 1570,
+          "finest": 0.7568,
+          "finest_level": "siblings"
+        },
+        "IPMI": {
+          "n": 24,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8368,
+          "auroc_siblings": 0.8113,
+          "n_compared_against": 1570,
+          "finest": 0.8113,
+          "finest_level": "siblings"
+        },
+        "PMI": {
+          "n": 12,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.7714,
+          "finest": 0.7714,
+          "finest_level": "within_mi (no siblings)"
+        }
+      }
+    },
+    "unig_rf_bal": {
+      "all": {
+        "IMI": {
+          "n": 2321,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8688,
+          "auroc_siblings": 0.6806,
+          "n_compared_against": 2793,
+          "finest": 0.6806,
+          "finest_level": "siblings"
+        },
+        "ASMI": {
+          "n": 1879,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8717,
+          "auroc_siblings": 0.6925,
+          "n_compared_against": 2332,
+          "finest": 0.6925,
+          "finest_level": "siblings"
+        },
+        "ILMI": {
+          "n": 392,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8461,
+          "auroc_siblings": 0.7847,
+          "n_compared_against": 2793,
+          "finest": 0.7847,
+          "finest_level": "siblings"
+        },
+        "AMI": {
+          "n": 289,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8103,
+          "auroc_siblings": 0.7148,
+          "n_compared_against": 2332,
+          "finest": 0.7148,
+          "finest_level": "siblings"
+        },
+        "ALMI": {
+          "n": 164,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.9088,
+          "auroc_siblings": 0.8766,
+          "n_compared_against": 2332,
+          "finest": 0.8766,
+          "finest_level": "siblings"
+        },
+        "LMI": {
+          "n": 132,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.8965,
+          "finest": 0.8965,
+          "finest_level": "within_mi (no siblings)"
+        },
+        "IPLMI": {
+          "n": 50,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8335,
+          "auroc_siblings": 0.8204,
+          "n_compared_against": 2793,
+          "finest": 0.8204,
+          "finest_level": "siblings"
+        },
+        "IPMI": {
+          "n": 30,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8642,
+          "auroc_siblings": 0.819,
+          "n_compared_against": 2793,
+          "finest": 0.819,
+          "finest_level": "siblings"
+        },
+        "PMI": {
+          "n": 14,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.8027,
+          "finest": 0.8027,
+          "finest_level": "within_mi (no siblings)"
+        }
+      },
+      "validated_only": {
+        "IMI": {
+          "n": 1322,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8656,
+          "auroc_siblings": 0.6735,
+          "n_compared_against": 1570,
+          "finest": 0.6735,
+          "finest_level": "siblings"
+        },
+        "ASMI": {
+          "n": 1323,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.842,
+          "auroc_siblings": 0.6624,
+          "n_compared_against": 1639,
+          "finest": 0.6624,
+          "finest_level": "siblings"
+        },
+        "ILMI": {
+          "n": 191,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8247,
+          "auroc_siblings": 0.7515,
+          "n_compared_against": 1570,
+          "finest": 0.7515,
+          "finest_level": "siblings"
+        },
+        "AMI": {
+          "n": 234,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.7899,
+          "auroc_siblings": 0.7006,
+          "n_compared_against": 1639,
+          "finest": 0.7006,
+          "finest_level": "siblings"
+        },
+        "ALMI": {
+          "n": 82,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.9035,
+          "auroc_siblings": 0.8795,
+          "n_compared_against": 1639,
+          "finest": 0.8795,
+          "finest_level": "siblings"
+        },
+        "LMI": {
+          "n": 102,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.8901,
+          "finest": 0.8901,
+          "finest_level": "within_mi (no siblings)"
+        },
+        "IPLMI": {
+          "n": 33,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8497,
+          "auroc_siblings": 0.8334,
+          "n_compared_against": 1570,
+          "finest": 0.8334,
+          "finest_level": "siblings"
+        },
+        "IPMI": {
+          "n": 24,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8571,
+          "auroc_siblings": 0.8057,
+          "n_compared_against": 1570,
+          "finest": 0.8057,
+          "finest_level": "siblings"
+        },
+        "PMI": {
+          "n": 12,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.7777,
+          "finest": 0.7777,
+          "finest_level": "within_mi (no siblings)"
+        }
+      }
+    },
+    "unig_rf": {
+      "all": {
+        "IMI": {
+          "n": 2321,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8233,
+          "auroc_siblings": 0.6035,
+          "n_compared_against": 2793,
+          "finest": 0.6035,
+          "finest_level": "siblings"
+        },
+        "ASMI": {
+          "n": 1879,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8604,
+          "auroc_siblings": 0.6812,
+          "n_compared_against": 2332,
+          "finest": 0.6812,
+          "finest_level": "siblings"
+        },
+        "ILMI": {
+          "n": 392,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8289,
+          "auroc_siblings": 0.7809,
+          "n_compared_against": 2793,
+          "finest": 0.7809,
+          "finest_level": "siblings"
+        },
+        "AMI": {
+          "n": 289,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.7546,
+          "auroc_siblings": 0.6407,
+          "n_compared_against": 2332,
+          "finest": 0.6407,
+          "finest_level": "siblings"
+        },
+        "ALMI": {
+          "n": 164,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8794,
+          "auroc_siblings": 0.847,
+          "n_compared_against": 2332,
+          "finest": 0.847,
+          "finest_level": "siblings"
+        },
+        "LMI": {
+          "n": 132,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.827,
+          "finest": 0.827,
+          "finest_level": "within_mi (no siblings)"
+        },
+        "IPLMI": {
+          "n": 50,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8259,
+          "auroc_siblings": 0.8116,
+          "n_compared_against": 2793,
+          "finest": 0.8116,
+          "finest_level": "siblings"
+        },
+        "IPMI": {
+          "n": 30,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.898,
+          "auroc_siblings": 0.8591,
+          "n_compared_against": 2793,
+          "finest": 0.8591,
+          "finest_level": "siblings"
+        },
+        "PMI": {
+          "n": 14,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.7834,
+          "finest": 0.7834,
+          "finest_level": "within_mi (no siblings)"
+        }
+      },
+      "validated_only": {
+        "IMI": {
+          "n": 1322,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.819,
+          "auroc_siblings": 0.6005,
+          "n_compared_against": 1570,
+          "finest": 0.6005,
+          "finest_level": "siblings"
+        },
+        "ASMI": {
+          "n": 1323,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8317,
+          "auroc_siblings": 0.6606,
+          "n_compared_against": 1639,
+          "finest": 0.6606,
+          "finest_level": "siblings"
+        },
+        "ILMI": {
+          "n": 191,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8059,
+          "auroc_siblings": 0.7495,
+          "n_compared_against": 1570,
+          "finest": 0.7495,
+          "finest_level": "siblings"
+        },
+        "AMI": {
+          "n": 234,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.7398,
+          "auroc_siblings": 0.6356,
+          "n_compared_against": 1639,
+          "finest": 0.6356,
+          "finest_level": "siblings"
+        },
+        "ALMI": {
+          "n": 82,
+          "n_siblings": 2,
+          "auroc_within_mi": 0.8636,
+          "auroc_siblings": 0.838,
+          "n_compared_against": 1639,
+          "finest": 0.838,
+          "finest_level": "siblings"
+        },
+        "LMI": {
+          "n": 102,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.8169,
+          "finest": 0.8169,
+          "finest_level": "within_mi (no siblings)"
+        },
+        "IPLMI": {
+          "n": 33,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8264,
+          "auroc_siblings": 0.8112,
+          "n_compared_against": 1570,
+          "finest": 0.8112,
+          "finest_level": "siblings"
+        },
+        "IPMI": {
+          "n": 24,
+          "n_siblings": 3,
+          "auroc_within_mi": 0.8998,
+          "auroc_siblings": 0.8563,
+          "n_compared_against": 1570,
+          "finest": 0.8563,
+          "finest_level": "siblings"
+        },
+        "PMI": {
+          "n": 12,
+          "n_siblings": 0,
+          "auroc_within_mi": 0.7925,
+          "finest": 0.7925,
+          "finest_level": "within_mi (no siblings)"
+        }
+      }
+    }
+  },
+  "siblings": {
+    "IMI": [
+      "ILMI",
+      "IPLMI",
+      "IPMI"
+    ],
+    "ASMI": [
+      "AMI",
+      "ALMI"
+    ],
+    "ILMI": [
+      "IMI",
+      "IPLMI",
+      "IPMI"
+    ],
+    "AMI": [
+      "ASMI",
+      "ALMI"
+    ],
+    "ALMI": [
+      "ASMI",
+      "AMI"
+    ],
+    "LMI": [],
+    "IPLMI": [
+      "IMI",
+      "ILMI",
+      "IPMI"
+    ],
+    "IPMI": [
+      "IMI",
+      "ILMI",
+      "IPLMI"
+    ],
+    "PMI": []
+  }
+}

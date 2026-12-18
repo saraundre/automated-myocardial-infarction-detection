@@ -1,0 +1,644 @@
+{
+  "n_records": 14787,
+  "siblings": {
+    "IMI": [
+      "ILMI",
+      "IPLMI",
+      "IPMI"
+    ],
+    "ASMI": [
+      "AMI",
+      "ALMI"
+    ],
+    "ILMI": [
+      "IMI",
+      "IPLMI",
+      "IPMI"
+    ],
+    "AMI": [
+      "ASMI",
+      "ALMI"
+    ],
+    "ALMI": [
+      "ASMI",
+      "AMI"
+    ],
+    "LMI": [],
+    "IPLMI": [
+      "IMI",
+      "ILMI",
+      "IPMI"
+    ],
+    "IPMI": [
+      "IMI",
+      "ILMI",
+      "IPLMI"
+    ],
+    "PMI": []
+  },
+  "ceilings": {
+    "IMI": {
+      "level1_ovr": 0.8817,
+      "level2_within_mi": 0.92,
+      "level2_floor_is_chance_no_siblings": false,
+      "level3_siblings": 0.5,
+      "n_siblings": 3,
+      "sibling_classes": [
+        "ILMI",
+        "IPLMI",
+        "IPMI"
+      ]
+    },
+    "ASMI": {
+      "level1_ovr": 0.8686,
+      "level2_within_mi": 0.9332,
+      "level2_floor_is_chance_no_siblings": false,
+      "level3_siblings": 0.5,
+      "n_siblings": 2,
+      "sibling_classes": [
+        "AMI",
+        "ALMI"
+      ]
+    },
+    "ILMI": {
+      "level1_ovr": 0.8305,
+      "level2_within_mi": 0.7539,
+      "level2_floor_is_chance_no_siblings": false,
+      "level3_siblings": 0.5,
+      "n_siblings": 3,
+      "sibling_classes": [
+        "IMI",
+        "IPLMI",
+        "IPMI"
+      ]
+    },
+    "AMI": {
+      "level1_ovr": 0.8282,
+      "level2_within_mi": 0.795,
+      "level2_floor_is_chance_no_siblings": false,
+      "level3_siblings": 0.5,
+      "n_siblings": 2,
+      "sibling_classes": [
+        "ASMI",
+        "ALMI"
+      ]
+    },
+    "ALMI": {
+      "level1_ovr": 0.8254,
+      "level2_within_mi": 0.7877,
+      "level2_floor_is_chance_no_siblings": false,
+      "level3_siblings": 0.5,
+      "n_siblings": 2,
+      "sibling_classes": [
+        "ASMI",
+        "AMI"
+      ]
+    },
+    "LMI": {
+      "level1_ovr": 0.8247,
+      "level2_within_mi": 0.5,
+      "level2_floor_is_chance_no_siblings": true,
+      "level3_siblings": null,
+      "n_siblings": 0,
+      "sibling_classes": []
+    },
+    "IPLMI": {
+      "level1_ovr": 0.8229,
+      "level2_within_mi": 0.7373,
+      "level2_floor_is_chance_no_siblings": false,
+      "level3_siblings": 0.5,
+      "n_siblings": 3,
+      "sibling_classes": [
+        "IMI",
+        "ILMI",
+        "IPMI"
+      ]
+    },
+    "IPMI": {
+      "level1_ovr": 0.8224,
+      "level2_within_mi": 0.7364,
+      "level2_floor_is_chance_no_siblings": false,
+      "level3_siblings": 0.5,
+      "n_siblings": 3,
+      "sibling_classes": [
+        "IMI",
+        "ILMI",
+        "IPLMI"
+      ]
+    },
+    "PMI": {
+      "level1_ovr": 0.8221,
+      "level2_within_mi": 0.5,
+      "level2_floor_is_chance_no_siblings": true,
+      "level3_siblings": null,
+      "n_siblings": 0,
+      "sibling_classes": []
+    }
+  },
+  "conditions": {
+    "12sl_rf_bal": {
+      "IMI": {
+        "level1_ovr": 0.9077,
+        "level2_within_mi": 0.8733,
+        "level3_siblings": 0.6794,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.6528,
+          0.706
+        ]
+      },
+      "ASMI": {
+        "level1_ovr": 0.9458,
+        "level2_within_mi": 0.8846,
+        "level3_siblings": 0.7023,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.676,
+          0.7283
+        ]
+      },
+      "ILMI": {
+        "level1_ovr": 0.9286,
+        "level2_within_mi": 0.8459,
+        "level3_siblings": 0.7774,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7536,
+          0.8014
+        ]
+      },
+      "AMI": {
+        "level1_ovr": 0.8716,
+        "level2_within_mi": 0.8253,
+        "level3_siblings": 0.7279,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.6932,
+          0.7594
+        ]
+      },
+      "ALMI": {
+        "level1_ovr": 0.9421,
+        "level2_within_mi": 0.9101,
+        "level3_siblings": 0.8828,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.8515,
+          0.9114
+        ]
+      },
+      "LMI": {
+        "level1_ovr": 0.9073,
+        "level2_within_mi": 0.8977,
+        "level3_siblings": null,
+        "level3_note": "no siblings; level 2 is the localisation measure"
+      },
+      "IPLMI": {
+        "level1_ovr": 0.8879,
+        "level2_within_mi": 0.8244,
+        "level3_siblings": 0.8162,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7498,
+          0.8782
+        ]
+      },
+      "IPMI": {
+        "level1_ovr": 0.8767,
+        "level2_within_mi": 0.8158,
+        "level3_siblings": 0.7625,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.6466,
+          0.8528
+        ]
+      },
+      "PMI": {
+        "level1_ovr": 0.8151,
+        "level2_within_mi": 0.7911,
+        "level3_siblings": null,
+        "level3_note": "no siblings; level 2 is the localisation measure"
+      }
+    },
+    "12sl_rf": {
+      "IMI": {
+        "level1_ovr": 0.9142,
+        "level2_within_mi": 0.8299,
+        "level3_siblings": 0.6055,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.5776,
+          0.6334
+        ]
+      },
+      "ASMI": {
+        "level1_ovr": 0.9483,
+        "level2_within_mi": 0.8713,
+        "level3_siblings": 0.6894,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.6638,
+          0.7161
+        ]
+      },
+      "ILMI": {
+        "level1_ovr": 0.9229,
+        "level2_within_mi": 0.828,
+        "level3_siblings": 0.7751,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7485,
+          0.8015
+        ]
+      },
+      "AMI": {
+        "level1_ovr": 0.8777,
+        "level2_within_mi": 0.7835,
+        "level3_siblings": 0.672,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.6339,
+          0.7076
+        ]
+      },
+      "ALMI": {
+        "level1_ovr": 0.9326,
+        "level2_within_mi": 0.8798,
+        "level3_siblings": 0.8463,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.8069,
+          0.8823
+        ]
+      },
+      "LMI": {
+        "level1_ovr": 0.8995,
+        "level2_within_mi": 0.8544,
+        "level3_siblings": null,
+        "level3_note": "no siblings; level 2 is the localisation measure"
+      },
+      "IPLMI": {
+        "level1_ovr": 0.889,
+        "level2_within_mi": 0.8054,
+        "level3_siblings": 0.7899,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7212,
+          0.8498
+        ]
+      },
+      "IPMI": {
+        "level1_ovr": 0.865,
+        "level2_within_mi": 0.7948,
+        "level3_siblings": 0.746,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.6326,
+          0.8461
+        ]
+      },
+      "PMI": {
+        "level1_ovr": 0.8545,
+        "level2_within_mi": 0.8123,
+        "level3_siblings": null,
+        "level3_note": "no siblings; level 2 is the localisation measure"
+      }
+    },
+    "ecgdeli_rf_bal": {
+      "IMI": {
+        "level1_ovr": 0.8615,
+        "level2_within_mi": 0.8379,
+        "level3_siblings": 0.6175,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.5885,
+          0.6474
+        ]
+      },
+      "ASMI": {
+        "level1_ovr": 0.9497,
+        "level2_within_mi": 0.8759,
+        "level3_siblings": 0.7474,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.7222,
+          0.7737
+        ]
+      },
+      "ILMI": {
+        "level1_ovr": 0.916,
+        "level2_within_mi": 0.8238,
+        "level3_siblings": 0.7526,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.726,
+          0.7773
+        ]
+      },
+      "AMI": {
+        "level1_ovr": 0.8896,
+        "level2_within_mi": 0.8312,
+        "level3_siblings": 0.7575,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.7268,
+          0.7861
+        ]
+      },
+      "ALMI": {
+        "level1_ovr": 0.9217,
+        "level2_within_mi": 0.8743,
+        "level3_siblings": 0.848,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.8148,
+          0.8805
+        ]
+      },
+      "LMI": {
+        "level1_ovr": 0.8253,
+        "level2_within_mi": 0.8097,
+        "level3_siblings": null,
+        "level3_note": "no siblings; level 2 is the localisation measure"
+      },
+      "IPLMI": {
+        "level1_ovr": 0.9132,
+        "level2_within_mi": 0.87,
+        "level3_siblings": 0.8663,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7997,
+          0.9183
+        ]
+      },
+      "IPMI": {
+        "level1_ovr": 0.9134,
+        "level2_within_mi": 0.8675,
+        "level3_siblings": 0.8349,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7571,
+          0.8958
+        ]
+      },
+      "PMI": {
+        "level1_ovr": 0.9177,
+        "level2_within_mi": 0.8774,
+        "level3_siblings": null,
+        "level3_note": "no siblings; level 2 is the localisation measure"
+      }
+    },
+    "ecgdeli_rf": {
+      "IMI": {
+        "level1_ovr": 0.8759,
+        "level2_within_mi": 0.7485,
+        "level3_siblings": 0.5086,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.48,
+          0.5387
+        ]
+      },
+      "ASMI": {
+        "level1_ovr": 0.951,
+        "level2_within_mi": 0.8643,
+        "level3_siblings": 0.7217,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.6932,
+          0.7488
+        ]
+      },
+      "ILMI": {
+        "level1_ovr": 0.911,
+        "level2_within_mi": 0.7914,
+        "level3_siblings": 0.7411,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7149,
+          0.7656
+        ]
+      },
+      "AMI": {
+        "level1_ovr": 0.886,
+        "level2_within_mi": 0.7746,
+        "level3_siblings": 0.666,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.6345,
+          0.698
+        ]
+      },
+      "ALMI": {
+        "level1_ovr": 0.9208,
+        "level2_within_mi": 0.8411,
+        "level3_siblings": 0.8161,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.7746,
+          0.857
+        ]
+      },
+      "LMI": {
+        "level1_ovr": 0.8038,
+        "level2_within_mi": 0.7214,
+        "level3_siblings": null,
+        "level3_note": "no siblings; level 2 is the localisation measure"
+      },
+      "IPLMI": {
+        "level1_ovr": 0.8734,
+        "level2_within_mi": 0.7997,
+        "level3_siblings": 0.8004,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7257,
+          0.8688
+        ]
+      },
+      "IPMI": {
+        "level1_ovr": 0.9062,
+        "level2_within_mi": 0.8527,
+        "level3_siblings": 0.825,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7335,
+          0.8952
+        ]
+      },
+      "PMI": {
+        "level1_ovr": 0.8096,
+        "level2_within_mi": 0.7527,
+        "level3_siblings": null,
+        "level3_note": "no siblings; level 2 is the localisation measure"
+      }
+    },
+    "unig_rf_bal": {
+      "IMI": {
+        "level1_ovr": 0.9088,
+        "level2_within_mi": 0.8688,
+        "level3_siblings": 0.6806,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.6532,
+          0.7075
+        ]
+      },
+      "ASMI": {
+        "level1_ovr": 0.9412,
+        "level2_within_mi": 0.8717,
+        "level3_siblings": 0.6925,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.6657,
+          0.7204
+        ]
+      },
+      "ILMI": {
+        "level1_ovr": 0.9299,
+        "level2_within_mi": 0.8461,
+        "level3_siblings": 0.7847,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7593,
+          0.8087
+        ]
+      },
+      "AMI": {
+        "level1_ovr": 0.8531,
+        "level2_within_mi": 0.8103,
+        "level3_siblings": 0.7148,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.6801,
+          0.747
+        ]
+      },
+      "ALMI": {
+        "level1_ovr": 0.9478,
+        "level2_within_mi": 0.9088,
+        "level3_siblings": 0.8766,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.8505,
+          0.9019
+        ]
+      },
+      "LMI": {
+        "level1_ovr": 0.903,
+        "level2_within_mi": 0.8965,
+        "level3_siblings": null,
+        "level3_note": "no siblings; level 2 is the localisation measure"
+      },
+      "IPLMI": {
+        "level1_ovr": 0.8941,
+        "level2_within_mi": 0.8335,
+        "level3_siblings": 0.8204,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7587,
+          0.8832
+        ]
+      },
+      "IPMI": {
+        "level1_ovr": 0.921,
+        "level2_within_mi": 0.8642,
+        "level3_siblings": 0.819,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7224,
+          0.8928
+        ]
+      },
+      "PMI": {
+        "level1_ovr": 0.8377,
+        "level2_within_mi": 0.8027,
+        "level3_siblings": null,
+        "level3_note": "no siblings; level 2 is the localisation measure"
+      }
+    },
+    "unig_rf": {
+      "IMI": {
+        "level1_ovr": 0.9129,
+        "level2_within_mi": 0.8233,
+        "level3_siblings": 0.6035,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.5757,
+          0.6309
+        ]
+      },
+      "ASMI": {
+        "level1_ovr": 0.9416,
+        "level2_within_mi": 0.8604,
+        "level3_siblings": 0.6812,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.6546,
+          0.7082
+        ]
+      },
+      "ILMI": {
+        "level1_ovr": 0.9276,
+        "level2_within_mi": 0.8289,
+        "level3_siblings": 0.7809,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7543,
+          0.8074
+        ]
+      },
+      "AMI": {
+        "level1_ovr": 0.8557,
+        "level2_within_mi": 0.7546,
+        "level3_siblings": 0.6407,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.6018,
+          0.6786
+        ]
+      },
+      "ALMI": {
+        "level1_ovr": 0.9353,
+        "level2_within_mi": 0.8794,
+        "level3_siblings": 0.847,
+        "level3_n": 2332,
+        "level3_ci95": [
+          0.8095,
+          0.8793
+        ]
+      },
+      "LMI": {
+        "level1_ovr": 0.8722,
+        "level2_within_mi": 0.827,
+        "level3_siblings": null,
+        "level3_note": "no siblings; level 2 is the localisation measure"
+      },
+      "IPLMI": {
+        "level1_ovr": 0.899,
+        "level2_within_mi": 0.8259,
+        "level3_siblings": 0.8116,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7468,
+          0.8696
+        ]
+      },
+      "IPMI": {
+        "level1_ovr": 0.9503,
+        "level2_within_mi": 0.898,
+        "level3_siblings": 0.8591,
+        "level3_n": 2793,
+        "level3_ci95": [
+          0.7867,
+          0.9122
+        ]
+      },
+      "PMI": {
+        "level1_ovr": 0.8237,
+        "level2_within_mi": 0.7834,
+        "level3_siblings": null,
+        "level3_note": "no siblings; level 2 is the localisation measure"
+      }
+    }
+  }
+}

@@ -1,0 +1,1182 @@
+{
+  "n_records": 14787,
+  "territory_map": {
+    "NORM": "NORM",
+    "IMI": "IMI",
+    "ILMI": "IMI",
+    "IPLMI": "IMI",
+    "IPMI": "IMI",
+    "ASMI": "AMI",
+    "AMI": "AMI",
+    "ALMI": "AMI",
+    "LMI": "LMI",
+    "PMI": "PMI"
+  },
+  "predicted_counts": {
+    "12sl:1nn": {
+      "NORM": 10169,
+      "IMI": 2172,
+      "ASMI": 1538,
+      "ILMI": 352,
+      "AMI": 268,
+      "ALMI": 115,
+      "LMI": 99,
+      "IPLMI": 32,
+      "IPMI": 31,
+      "PMI": 11
+    },
+    "12sl:rf": {
+      "NORM": 10377,
+      "IMI": 2308,
+      "ASMI": 1952,
+      "ILMI": 84,
+      "AMI": 8,
+      "ALMI": 48,
+      "LMI": 9,
+      "IPLMI": 1,
+      "IPMI": 0,
+      "PMI": 0
+    },
+    "12sl:rf_bal": {
+      "NORM": 9354,
+      "IMI": 2757,
+      "ASMI": 1981,
+      "ILMI": 261,
+      "AMI": 210,
+      "ALMI": 140,
+      "LMI": 59,
+      "IPLMI": 14,
+      "IPMI": 3,
+      "PMI": 8
+    },
+    "unig:1nn": {
+      "NORM": 10074,
+      "IMI": 2152,
+      "ASMI": 1612,
+      "ILMI": 366,
+      "AMI": 273,
+      "ALMI": 131,
+      "LMI": 109,
+      "IPLMI": 28,
+      "IPMI": 36,
+      "PMI": 6
+    },
+    "unig:rf": {
+      "NORM": 10422,
+      "IMI": 2252,
+      "ASMI": 1966,
+      "ILMI": 98,
+      "AMI": 3,
+      "ALMI": 35,
+      "LMI": 11,
+      "IPLMI": 0,
+      "IPMI": 0,
+      "PMI": 0
+    },
+    "unig:rf_bal": {
+      "NORM": 9377,
+      "IMI": 2732,
+      "ASMI": 2034,
+      "ILMI": 259,
+      "AMI": 157,
+      "ALMI": 125,
+      "LMI": 84,
+      "IPLMI": 11,
+      "IPMI": 3,
+      "PMI": 5
+    },
+    "ecgdeli:1nn": {
+      "NORM": 10194,
+      "IMI": 2132,
+      "ASMI": 1638,
+      "ILMI": 318,
+      "AMI": 271,
+      "ALMI": 99,
+      "LMI": 86,
+      "IPLMI": 30,
+      "IPMI": 15,
+      "PMI": 4
+    },
+    "ecgdeli:rf": {
+      "NORM": 10778,
+      "IMI": 1867,
+      "ASMI": 2103,
+      "ILMI": 22,
+      "AMI": 0,
+      "ALMI": 17,
+      "LMI": 0,
+      "IPLMI": 0,
+      "IPMI": 0,
+      "PMI": 0
+    },
+    "ecgdeli:rf_bal": {
+      "NORM": 9246,
+      "IMI": 2622,
+      "ASMI": 2518,
+      "ILMI": 120,
+      "AMI": 183,
+      "ALMI": 73,
+      "LMI": 19,
+      "IPLMI": 2,
+      "IPMI": 3,
+      "PMI": 1
+    }
+  },
+  "rare_class_destinations": {
+    "12sl:1nn": {
+      "ILMI": {
+        "IMI": 169,
+        "ILMI": 87,
+        "NORM": 69,
+        "ASMI": 42,
+        "ALMI": 7,
+        "IPLMI": 6,
+        "LMI": 5,
+        "AMI": 4,
+        "IPMI": 3
+      },
+      "AMI": {
+        "NORM": 115,
+        "ASMI": 76,
+        "IMI": 47,
+        "AMI": 41,
+        "ILMI": 4,
+        "LMI": 3,
+        "ALMI": 2,
+        "IPLMI": 1
+      },
+      "ALMI": {
+        "ASMI": 39,
+        "NORM": 38,
+        "ALMI": 37,
+        "ILMI": 24,
+        "IMI": 15,
+        "LMI": 6,
+        "IPLMI": 3,
+        "AMI": 1,
+        "PMI": 1
+      },
+      "LMI": {
+        "NORM": 57,
+        "ASMI": 32,
+        "IMI": 16,
+        "LMI": 14,
+        "ALMI": 5,
+        "IPLMI": 3,
+        "AMI": 2,
+        "ILMI": 2,
+        "PMI": 1
+      },
+      "IPLMI": {
+        "IMI": 18,
+        "ASMI": 8,
+        "NORM": 8,
+        "ILMI": 5,
+        "IPLMI": 5,
+        "ALMI": 2,
+        "IPMI": 2,
+        "AMI": 1,
+        "LMI": 1
+      },
+      "IPMI": {
+        "IMI": 19,
+        "NORM": 5,
+        "ILMI": 3,
+        "ASMI": 1,
+        "IPLMI": 1,
+        "IPMI": 1
+      },
+      "PMI": {
+        "ASMI": 6,
+        "NORM": 4,
+        "IMI": 2,
+        "ALMI": 1,
+        "AMI": 1
+      }
+    },
+    "12sl:rf": {
+      "ILMI": {
+        "IMI": 229,
+        "ASMI": 56,
+        "ILMI": 53,
+        "NORM": 51,
+        "ALMI": 3
+      },
+      "AMI": {
+        "ASMI": 153,
+        "NORM": 100,
+        "IMI": 32,
+        "AMI": 3,
+        "ALMI": 1
+      },
+      "ALMI": {
+        "ASMI": 79,
+        "NORM": 29,
+        "ALMI": 27,
+        "IMI": 19,
+        "LMI": 5,
+        "ILMI": 4,
+        "IPLMI": 1
+      },
+      "LMI": {
+        "NORM": 65,
+        "ASMI": 46,
+        "IMI": 14,
+        "ALMI": 5,
+        "LMI": 2
+      },
+      "IPLMI": {
+        "IMI": 25,
+        "ASMI": 12,
+        "NORM": 5,
+        "ILMI": 4,
+        "ALMI": 2,
+        "LMI": 2
+      },
+      "IPMI": {
+        "IMI": 24,
+        "ASMI": 3,
+        "NORM": 3
+      },
+      "PMI": {
+        "ASMI": 7,
+        "NORM": 4,
+        "IMI": 2,
+        "ALMI": 1
+      }
+    },
+    "12sl:rf_bal": {
+      "ILMI": {
+        "IMI": 197,
+        "ILMI": 115,
+        "ASMI": 40,
+        "NORM": 26,
+        "ALMI": 10,
+        "IPLMI": 2,
+        "AMI": 1,
+        "LMI": 1
+      },
+      "AMI": {
+        "ASMI": 152,
+        "NORM": 54,
+        "AMI": 42,
+        "IMI": 36,
+        "ALMI": 2,
+        "ILMI": 2,
+        "LMI": 1
+      },
+      "ALMI": {
+        "ALMI": 54,
+        "ASMI": 51,
+        "NORM": 21,
+        "ILMI": 14,
+        "IMI": 13,
+        "LMI": 8,
+        "IPLMI": 3
+      },
+      "LMI": {
+        "NORM": 50,
+        "ASMI": 36,
+        "ALMI": 16,
+        "LMI": 15,
+        "IMI": 10,
+        "ILMI": 3,
+        "IPLMI": 1,
+        "PMI": 1
+      },
+      "IPLMI": {
+        "IMI": 20,
+        "ILMI": 8,
+        "ASMI": 7,
+        "ALMI": 5,
+        "NORM": 5,
+        "IPLMI": 4,
+        "LMI": 1
+      },
+      "IPMI": {
+        "IMI": 25,
+        "ILMI": 2,
+        "IPLMI": 1,
+        "IPMI": 1,
+        "NORM": 1
+      },
+      "PMI": {
+        "ASMI": 4,
+        "IMI": 4,
+        "ALMI": 2,
+        "AMI": 1,
+        "LMI": 1,
+        "NORM": 1,
+        "PMI": 1
+      }
+    },
+    "unig:1nn": {
+      "ILMI": {
+        "IMI": 151,
+        "ILMI": 97,
+        "NORM": 70,
+        "ASMI": 47,
+        "ALMI": 11,
+        "IPLMI": 7,
+        "AMI": 4,
+        "IPMI": 3,
+        "LMI": 2
+      },
+      "AMI": {
+        "NORM": 117,
+        "ASMI": 84,
+        "IMI": 43,
+        "AMI": 32,
+        "ILMI": 4,
+        "LMI": 4,
+        "ALMI": 3,
+        "IPLMI": 2
+      },
+      "ALMI": {
+        "ASMI": 47,
+        "NORM": 33,
+        "ALMI": 30,
+        "ILMI": 20,
+        "IMI": 15,
+        "LMI": 12,
+        "AMI": 4,
+        "IPLMI": 2,
+        "PMI": 1
+      },
+      "LMI": {
+        "NORM": 59,
+        "ASMI": 25,
+        "LMI": 16,
+        "IMI": 13,
+        "ALMI": 11,
+        "ILMI": 4,
+        "AMI": 3,
+        "IPLMI": 1
+      },
+      "IPLMI": {
+        "IMI": 17,
+        "NORM": 8,
+        "ILMI": 7,
+        "ASMI": 6,
+        "IPLMI": 5,
+        "ALMI": 2,
+        "IPMI": 2,
+        "LMI": 2,
+        "AMI": 1
+      },
+      "IPMI": {
+        "IMI": 21,
+        "ASMI": 3,
+        "ILMI": 3,
+        "NORM": 3
+      },
+      "PMI": {
+        "ASMI": 5,
+        "IMI": 3,
+        "NORM": 3,
+        "AMI": 2,
+        "IPLMI": 1
+      }
+    },
+    "unig:rf": {
+      "ILMI": {
+        "IMI": 220,
+        "ILMI": 59,
+        "ASMI": 58,
+        "NORM": 54,
+        "ALMI": 1
+      },
+      "AMI": {
+        "ASMI": 154,
+        "NORM": 105,
+        "IMI": 30
+      },
+      "ALMI": {
+        "ASMI": 86,
+        "NORM": 31,
+        "ALMI": 16,
+        "IMI": 15,
+        "ILMI": 9,
+        "LMI": 7
+      },
+      "LMI": {
+        "NORM": 63,
+        "ASMI": 51,
+        "ALMI": 10,
+        "IMI": 8
+      },
+      "IPLMI": {
+        "IMI": 24,
+        "ASMI": 13,
+        "NORM": 5,
+        "ILMI": 4,
+        "ALMI": 2,
+        "LMI": 2
+      },
+      "IPMI": {
+        "IMI": 27,
+        "ASMI": 2,
+        "NORM": 1
+      },
+      "PMI": {
+        "ASMI": 9,
+        "IMI": 3,
+        "NORM": 2
+      }
+    },
+    "unig:rf_bal": {
+      "ILMI": {
+        "IMI": 186,
+        "ILMI": 116,
+        "ASMI": 56,
+        "NORM": 24,
+        "ALMI": 7,
+        "IPLMI": 2,
+        "LMI": 1
+      },
+      "AMI": {
+        "ASMI": 159,
+        "NORM": 72,
+        "IMI": 31,
+        "AMI": 25,
+        "ILMI": 1,
+        "IPLMI": 1
+      },
+      "ALMI": {
+        "ASMI": 56,
+        "ALMI": 45,
+        "ILMI": 20,
+        "LMI": 19,
+        "NORM": 18,
+        "IMI": 5,
+        "IPLMI": 1
+      },
+      "LMI": {
+        "ASMI": 47,
+        "NORM": 43,
+        "ALMI": 20,
+        "LMI": 14,
+        "IMI": 4,
+        "ILMI": 3,
+        "AMI": 1
+      },
+      "IPLMI": {
+        "IMI": 18,
+        "ASMI": 9,
+        "ILMI": 9,
+        "ALMI": 4,
+        "IPLMI": 4,
+        "NORM": 4,
+        "AMI": 1,
+        "LMI": 1
+      },
+      "IPMI": {
+        "IMI": 27,
+        "ASMI": 1,
+        "ILMI": 1,
+        "NORM": 1
+      },
+      "PMI": {
+        "ASMI": 7,
+        "IMI": 4,
+        "NORM": 2,
+        "PMI": 1
+      }
+    },
+    "ecgdeli:1nn": {
+      "ILMI": {
+        "IMI": 130,
+        "NORM": 104,
+        "ILMI": 67,
+        "ASMI": 65,
+        "AMI": 11,
+        "ALMI": 8,
+        "IPLMI": 3,
+        "IPMI": 2,
+        "LMI": 2
+      },
+      "AMI": {
+        "NORM": 119,
+        "ASMI": 78,
+        "IMI": 57,
+        "AMI": 17,
+        "ILMI": 12,
+        "LMI": 3,
+        "IPLMI": 2,
+        "PMI": 1
+      },
+      "ALMI": {
+        "NORM": 48,
+        "ASMI": 45,
+        "IMI": 25,
+        "ALMI": 24,
+        "ILMI": 10,
+        "LMI": 7,
+        "AMI": 3,
+        "IPLMI": 2
+      },
+      "LMI": {
+        "NORM": 62,
+        "ASMI": 32,
+        "IMI": 21,
+        "LMI": 6,
+        "ALMI": 5,
+        "ILMI": 3,
+        "AMI": 2,
+        "IPLMI": 1
+      },
+      "IPLMI": {
+        "ASMI": 14,
+        "NORM": 13,
+        "IMI": 10,
+        "ILMI": 6,
+        "ALMI": 3,
+        "IPLMI": 3,
+        "AMI": 1
+      },
+      "IPMI": {
+        "IMI": 16,
+        "NORM": 6,
+        "ILMI": 3,
+        "AMI": 1,
+        "ASMI": 1,
+        "IPMI": 1,
+        "LMI": 1,
+        "PMI": 1
+      },
+      "PMI": {
+        "NORM": 5,
+        "IMI": 4,
+        "AMI": 1,
+        "ASMI": 1,
+        "ILMI": 1,
+        "IPLMI": 1,
+        "LMI": 1
+      }
+    },
+    "ecgdeli:rf": {
+      "ILMI": {
+        "IMI": 211,
+        "NORM": 89,
+        "ASMI": 75,
+        "ILMI": 16,
+        "ALMI": 1
+      },
+      "AMI": {
+        "ASMI": 126,
+        "NORM": 124,
+        "IMI": 39
+      },
+      "ALMI": {
+        "ASMI": 76,
+        "NORM": 39,
+        "IMI": 35,
+        "ALMI": 12,
+        "ILMI": 2
+      },
+      "LMI": {
+        "NORM": 64,
+        "ASMI": 38,
+        "IMI": 27,
+        "ALMI": 2,
+        "ILMI": 1
+      },
+      "IPLMI": {
+        "IMI": 23,
+        "ASMI": 15,
+        "NORM": 12
+      },
+      "IPMI": {
+        "IMI": 25,
+        "NORM": 3,
+        "ASMI": 2
+      },
+      "PMI": {
+        "ASMI": 7,
+        "IMI": 4,
+        "NORM": 3
+      }
+    },
+    "ecgdeli:rf_bal": {
+      "ILMI": {
+        "IMI": 209,
+        "ASMI": 79,
+        "ILMI": 61,
+        "NORM": 36,
+        "ALMI": 4,
+        "LMI": 2,
+        "AMI": 1
+      },
+      "AMI": {
+        "ASMI": 155,
+        "NORM": 53,
+        "IMI": 43,
+        "AMI": 37,
+        "LMI": 1
+      },
+      "ALMI": {
+        "ASMI": 62,
+        "ALMI": 36,
+        "IMI": 30,
+        "NORM": 26,
+        "ILMI": 5,
+        "LMI": 4,
+        "IPLMI": 1
+      },
+      "LMI": {
+        "NORM": 44,
+        "ASMI": 42,
+        "IMI": 27,
+        "ALMI": 8,
+        "ILMI": 5,
+        "AMI": 4,
+        "LMI": 2
+      },
+      "IPLMI": {
+        "IMI": 19,
+        "ASMI": 15,
+        "ILMI": 6,
+        "NORM": 6,
+        "ALMI": 2,
+        "IPLMI": 1,
+        "PMI": 1
+      },
+      "IPMI": {
+        "IMI": 24,
+        "ILMI": 2,
+        "NORM": 2,
+        "ASMI": 1,
+        "IPMI": 1
+      },
+      "PMI": {
+        "ASMI": 6,
+        "IMI": 6,
+        "NORM": 2
+      }
+    }
+  },
+  "within_territory": {
+    "12sl:1nn": {
+      "ILMI": {
+        "n": 392,
+        "exact": 87,
+        "exact_pct": 22.2,
+        "within_territory": 265,
+        "within_territory_pct": 67.6,
+        "parent": "IMI"
+      },
+      "AMI": {
+        "n": 289,
+        "exact": 41,
+        "exact_pct": 14.2,
+        "within_territory": 119,
+        "within_territory_pct": 41.2,
+        "parent": "AMI"
+      },
+      "ALMI": {
+        "n": 164,
+        "exact": 37,
+        "exact_pct": 22.6,
+        "within_territory": 77,
+        "within_territory_pct": 47.0,
+        "parent": "AMI"
+      },
+      "LMI": {
+        "n": 132,
+        "exact": 14,
+        "exact_pct": 10.6,
+        "within_territory": 14,
+        "within_territory_pct": 10.6,
+        "parent": "LMI"
+      },
+      "IPLMI": {
+        "n": 50,
+        "exact": 5,
+        "exact_pct": 10.0,
+        "within_territory": 30,
+        "within_territory_pct": 60.0,
+        "parent": "IMI"
+      },
+      "IPMI": {
+        "n": 30,
+        "exact": 1,
+        "exact_pct": 3.3,
+        "within_territory": 24,
+        "within_territory_pct": 80.0,
+        "parent": "IMI"
+      },
+      "PMI": {
+        "n": 14,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 0,
+        "within_territory_pct": 0.0,
+        "parent": "PMI"
+      }
+    },
+    "12sl:rf": {
+      "ILMI": {
+        "n": 392,
+        "exact": 53,
+        "exact_pct": 13.5,
+        "within_territory": 282,
+        "within_territory_pct": 71.9,
+        "parent": "IMI"
+      },
+      "AMI": {
+        "n": 289,
+        "exact": 3,
+        "exact_pct": 1.0,
+        "within_territory": 157,
+        "within_territory_pct": 54.3,
+        "parent": "AMI"
+      },
+      "ALMI": {
+        "n": 164,
+        "exact": 27,
+        "exact_pct": 16.5,
+        "within_territory": 106,
+        "within_territory_pct": 64.6,
+        "parent": "AMI"
+      },
+      "LMI": {
+        "n": 132,
+        "exact": 2,
+        "exact_pct": 1.5,
+        "within_territory": 2,
+        "within_territory_pct": 1.5,
+        "parent": "LMI"
+      },
+      "IPLMI": {
+        "n": 50,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 29,
+        "within_territory_pct": 58.0,
+        "parent": "IMI"
+      },
+      "IPMI": {
+        "n": 30,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 24,
+        "within_territory_pct": 80.0,
+        "parent": "IMI"
+      },
+      "PMI": {
+        "n": 14,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 0,
+        "within_territory_pct": 0.0,
+        "parent": "PMI"
+      }
+    },
+    "12sl:rf_bal": {
+      "ILMI": {
+        "n": 392,
+        "exact": 115,
+        "exact_pct": 29.3,
+        "within_territory": 314,
+        "within_territory_pct": 80.1,
+        "parent": "IMI"
+      },
+      "AMI": {
+        "n": 289,
+        "exact": 42,
+        "exact_pct": 14.5,
+        "within_territory": 196,
+        "within_territory_pct": 67.8,
+        "parent": "AMI"
+      },
+      "ALMI": {
+        "n": 164,
+        "exact": 54,
+        "exact_pct": 32.9,
+        "within_territory": 105,
+        "within_territory_pct": 64.0,
+        "parent": "AMI"
+      },
+      "LMI": {
+        "n": 132,
+        "exact": 15,
+        "exact_pct": 11.4,
+        "within_territory": 15,
+        "within_territory_pct": 11.4,
+        "parent": "LMI"
+      },
+      "IPLMI": {
+        "n": 50,
+        "exact": 4,
+        "exact_pct": 8.0,
+        "within_territory": 32,
+        "within_territory_pct": 64.0,
+        "parent": "IMI"
+      },
+      "IPMI": {
+        "n": 30,
+        "exact": 1,
+        "exact_pct": 3.3,
+        "within_territory": 29,
+        "within_territory_pct": 96.7,
+        "parent": "IMI"
+      },
+      "PMI": {
+        "n": 14,
+        "exact": 1,
+        "exact_pct": 7.1,
+        "within_territory": 1,
+        "within_territory_pct": 7.1,
+        "parent": "PMI"
+      }
+    },
+    "unig:1nn": {
+      "ILMI": {
+        "n": 392,
+        "exact": 97,
+        "exact_pct": 24.7,
+        "within_territory": 258,
+        "within_territory_pct": 65.8,
+        "parent": "IMI"
+      },
+      "AMI": {
+        "n": 289,
+        "exact": 32,
+        "exact_pct": 11.1,
+        "within_territory": 119,
+        "within_territory_pct": 41.2,
+        "parent": "AMI"
+      },
+      "ALMI": {
+        "n": 164,
+        "exact": 30,
+        "exact_pct": 18.3,
+        "within_territory": 81,
+        "within_territory_pct": 49.4,
+        "parent": "AMI"
+      },
+      "LMI": {
+        "n": 132,
+        "exact": 16,
+        "exact_pct": 12.1,
+        "within_territory": 16,
+        "within_territory_pct": 12.1,
+        "parent": "LMI"
+      },
+      "IPLMI": {
+        "n": 50,
+        "exact": 5,
+        "exact_pct": 10.0,
+        "within_territory": 31,
+        "within_territory_pct": 62.0,
+        "parent": "IMI"
+      },
+      "IPMI": {
+        "n": 30,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 24,
+        "within_territory_pct": 80.0,
+        "parent": "IMI"
+      },
+      "PMI": {
+        "n": 14,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 0,
+        "within_territory_pct": 0.0,
+        "parent": "PMI"
+      }
+    },
+    "unig:rf": {
+      "ILMI": {
+        "n": 392,
+        "exact": 59,
+        "exact_pct": 15.1,
+        "within_territory": 279,
+        "within_territory_pct": 71.2,
+        "parent": "IMI"
+      },
+      "AMI": {
+        "n": 289,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 154,
+        "within_territory_pct": 53.3,
+        "parent": "AMI"
+      },
+      "ALMI": {
+        "n": 164,
+        "exact": 16,
+        "exact_pct": 9.8,
+        "within_territory": 102,
+        "within_territory_pct": 62.2,
+        "parent": "AMI"
+      },
+      "LMI": {
+        "n": 132,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 0,
+        "within_territory_pct": 0.0,
+        "parent": "LMI"
+      },
+      "IPLMI": {
+        "n": 50,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 28,
+        "within_territory_pct": 56.0,
+        "parent": "IMI"
+      },
+      "IPMI": {
+        "n": 30,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 27,
+        "within_territory_pct": 90.0,
+        "parent": "IMI"
+      },
+      "PMI": {
+        "n": 14,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 0,
+        "within_territory_pct": 0.0,
+        "parent": "PMI"
+      }
+    },
+    "unig:rf_bal": {
+      "ILMI": {
+        "n": 392,
+        "exact": 116,
+        "exact_pct": 29.6,
+        "within_territory": 304,
+        "within_territory_pct": 77.6,
+        "parent": "IMI"
+      },
+      "AMI": {
+        "n": 289,
+        "exact": 25,
+        "exact_pct": 8.7,
+        "within_territory": 184,
+        "within_territory_pct": 63.7,
+        "parent": "AMI"
+      },
+      "ALMI": {
+        "n": 164,
+        "exact": 45,
+        "exact_pct": 27.4,
+        "within_territory": 101,
+        "within_territory_pct": 61.6,
+        "parent": "AMI"
+      },
+      "LMI": {
+        "n": 132,
+        "exact": 14,
+        "exact_pct": 10.6,
+        "within_territory": 14,
+        "within_territory_pct": 10.6,
+        "parent": "LMI"
+      },
+      "IPLMI": {
+        "n": 50,
+        "exact": 4,
+        "exact_pct": 8.0,
+        "within_territory": 31,
+        "within_territory_pct": 62.0,
+        "parent": "IMI"
+      },
+      "IPMI": {
+        "n": 30,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 28,
+        "within_territory_pct": 93.3,
+        "parent": "IMI"
+      },
+      "PMI": {
+        "n": 14,
+        "exact": 1,
+        "exact_pct": 7.1,
+        "within_territory": 1,
+        "within_territory_pct": 7.1,
+        "parent": "PMI"
+      }
+    },
+    "ecgdeli:1nn": {
+      "ILMI": {
+        "n": 392,
+        "exact": 67,
+        "exact_pct": 17.1,
+        "within_territory": 202,
+        "within_territory_pct": 51.5,
+        "parent": "IMI"
+      },
+      "AMI": {
+        "n": 289,
+        "exact": 17,
+        "exact_pct": 5.9,
+        "within_territory": 95,
+        "within_territory_pct": 32.9,
+        "parent": "AMI"
+      },
+      "ALMI": {
+        "n": 164,
+        "exact": 24,
+        "exact_pct": 14.6,
+        "within_territory": 72,
+        "within_territory_pct": 43.9,
+        "parent": "AMI"
+      },
+      "LMI": {
+        "n": 132,
+        "exact": 6,
+        "exact_pct": 4.5,
+        "within_territory": 6,
+        "within_territory_pct": 4.5,
+        "parent": "LMI"
+      },
+      "IPLMI": {
+        "n": 50,
+        "exact": 3,
+        "exact_pct": 6.0,
+        "within_territory": 19,
+        "within_territory_pct": 38.0,
+        "parent": "IMI"
+      },
+      "IPMI": {
+        "n": 30,
+        "exact": 1,
+        "exact_pct": 3.3,
+        "within_territory": 20,
+        "within_territory_pct": 66.7,
+        "parent": "IMI"
+      },
+      "PMI": {
+        "n": 14,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 0,
+        "within_territory_pct": 0.0,
+        "parent": "PMI"
+      }
+    },
+    "ecgdeli:rf": {
+      "ILMI": {
+        "n": 392,
+        "exact": 16,
+        "exact_pct": 4.1,
+        "within_territory": 227,
+        "within_territory_pct": 57.9,
+        "parent": "IMI"
+      },
+      "AMI": {
+        "n": 289,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 126,
+        "within_territory_pct": 43.6,
+        "parent": "AMI"
+      },
+      "ALMI": {
+        "n": 164,
+        "exact": 12,
+        "exact_pct": 7.3,
+        "within_territory": 88,
+        "within_territory_pct": 53.7,
+        "parent": "AMI"
+      },
+      "LMI": {
+        "n": 132,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 0,
+        "within_territory_pct": 0.0,
+        "parent": "LMI"
+      },
+      "IPLMI": {
+        "n": 50,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 23,
+        "within_territory_pct": 46.0,
+        "parent": "IMI"
+      },
+      "IPMI": {
+        "n": 30,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 25,
+        "within_territory_pct": 83.3,
+        "parent": "IMI"
+      },
+      "PMI": {
+        "n": 14,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 0,
+        "within_territory_pct": 0.0,
+        "parent": "PMI"
+      }
+    },
+    "ecgdeli:rf_bal": {
+      "ILMI": {
+        "n": 392,
+        "exact": 61,
+        "exact_pct": 15.6,
+        "within_territory": 270,
+        "within_territory_pct": 68.9,
+        "parent": "IMI"
+      },
+      "AMI": {
+        "n": 289,
+        "exact": 37,
+        "exact_pct": 12.8,
+        "within_territory": 192,
+        "within_territory_pct": 66.4,
+        "parent": "AMI"
+      },
+      "ALMI": {
+        "n": 164,
+        "exact": 36,
+        "exact_pct": 22.0,
+        "within_territory": 98,
+        "within_territory_pct": 59.8,
+        "parent": "AMI"
+      },
+      "LMI": {
+        "n": 132,
+        "exact": 2,
+        "exact_pct": 1.5,
+        "within_territory": 2,
+        "within_territory_pct": 1.5,
+        "parent": "LMI"
+      },
+      "IPLMI": {
+        "n": 50,
+        "exact": 1,
+        "exact_pct": 2.0,
+        "within_territory": 26,
+        "within_territory_pct": 52.0,
+        "parent": "IMI"
+      },
+      "IPMI": {
+        "n": 30,
+        "exact": 1,
+        "exact_pct": 3.3,
+        "within_territory": 27,
+        "within_territory_pct": 90.0,
+        "parent": "IMI"
+      },
+      "PMI": {
+        "n": 14,
+        "exact": 0,
+        "exact_pct": 0.0,
+        "within_territory": 0,
+        "within_territory_pct": 0.0,
+        "parent": "PMI"
+      }
+    }
+  }
+}

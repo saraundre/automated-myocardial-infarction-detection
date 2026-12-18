@@ -1,0 +1,546 @@
+{
+  "task": "coarse",
+  "classes": [
+    "NORM",
+    "IMI",
+    "AMI",
+    "LMI",
+    "PMI"
+  ],
+  "n_records": 14787,
+  "n_patients": 13273,
+  "n_folds": 10,
+  "n_bootstrap": 1000,
+  "protocol": "leave-one-strat_fold-out over all 10 official PTB-XL folds; impute+scale per training fold; recall CIs are Clopper-Pearson exact; AUROC CIs are patient-level bootstrap",
+  "class_counts": {
+    "NORM": 9516,
+    "IMI": 2793,
+    "AMI": 2332,
+    "LMI": 132,
+    "PMI": 14
+  },
+  "class_prior": {
+    "NORM": 0.6435,
+    "IMI": 0.1889,
+    "AMI": 0.1577,
+    "LMI": 0.0089,
+    "PMI": 0.0009
+  },
+  "note_on_prior": "argmax under the natural prior makes a 14-record class nearly unpredictable regardless of separability; compare AUROC, and rf_bal, before concluding anything about separability",
+  "baselines": {
+    "majority": {
+      "predicts": "NORM",
+      "overall": 0.6435,
+      "balanced": 0.2,
+      "auroc": 0.5
+    }
+  },
+  "conditions": {
+    "12sl:1nn": {
+      "extractor": "12sl",
+      "model": "1nn",
+      "overall": 0.8004,
+      "per_class_recall": {
+        "NORM": 0.9234,
+        "IMI": 0.6015,
+        "AMI": 0.581,
+        "LMI": 0.1061,
+        "PMI": 0.0
+      },
+      "recall_ci95_exact": {
+        "NORM": [
+          0.9179,
+          0.9287
+        ],
+        "IMI": [
+          0.5831,
+          0.6197
+        ],
+        "AMI": [
+          0.5607,
+          0.6012
+        ],
+        "LMI": [
+          0.0592,
+          0.1715
+        ],
+        "PMI": [
+          0.0,
+          0.2316
+        ]
+      },
+      "balanced": 0.4424
+    },
+    "12sl:rf": {
+      "extractor": "12sl",
+      "model": "rf",
+      "overall": 0.8677,
+      "per_class_recall": {
+        "NORM": 0.9664,
+        "IMI": 0.7096,
+        "AMI": 0.7088,
+        "LMI": 0.0,
+        "PMI": 0.0
+      },
+      "recall_ci95_exact": {
+        "NORM": [
+          0.9626,
+          0.9699
+        ],
+        "IMI": [
+          0.6924,
+          0.7264
+        ],
+        "AMI": [
+          0.6899,
+          0.7272
+        ],
+        "LMI": [
+          0.0,
+          0.0276
+        ],
+        "PMI": [
+          0.0,
+          0.2316
+        ]
+      },
+      "balanced": 0.477,
+      "per_class_auroc": {
+        "NORM": 0.9549,
+        "IMI": 0.9293,
+        "AMI": 0.9522,
+        "LMI": 0.9009,
+        "PMI": 0.7871
+      },
+      "auroc_ci95_patient_boot": {
+        "NORM": [
+          0.951,
+          0.9585
+        ],
+        "IMI": [
+          0.9231,
+          0.9349
+        ],
+        "AMI": [
+          0.9474,
+          0.9565
+        ],
+        "LMI": [
+          0.874,
+          0.9257
+        ],
+        "PMI": [
+          0.6284,
+          0.9287
+        ]
+      },
+      "macro_auroc": 0.9049
+    },
+    "12sl:rf_bal": {
+      "extractor": "12sl",
+      "model": "rf_bal",
+      "overall": 0.8564,
+      "per_class_recall": {
+        "NORM": 0.9258,
+        "IMI": 0.7494,
+        "AMI": 0.7513,
+        "LMI": 0.0606,
+        "PMI": 0.0
+      },
+      "recall_ci95_exact": {
+        "NORM": [
+          0.9204,
+          0.931
+        ],
+        "IMI": [
+          0.7329,
+          0.7654
+        ],
+        "AMI": [
+          0.7332,
+          0.7687
+        ],
+        "LMI": [
+          0.0265,
+          0.1159
+        ],
+        "PMI": [
+          0.0,
+          0.2316
+        ]
+      },
+      "balanced": 0.4974,
+      "per_class_auroc": {
+        "NORM": 0.9548,
+        "IMI": 0.9303,
+        "AMI": 0.9509,
+        "LMI": 0.9174,
+        "PMI": 0.7864
+      },
+      "auroc_ci95_patient_boot": {
+        "NORM": [
+          0.9509,
+          0.9584
+        ],
+        "IMI": [
+          0.9242,
+          0.9357
+        ],
+        "AMI": [
+          0.946,
+          0.9554
+        ],
+        "LMI": [
+          0.8929,
+          0.9392
+        ],
+        "PMI": [
+          0.6323,
+          0.9214
+        ]
+      },
+      "macro_auroc": 0.908
+    },
+    "unig:1nn": {
+      "extractor": "unig",
+      "model": "1nn",
+      "overall": 0.7971,
+      "per_class_recall": {
+        "NORM": 0.9193,
+        "IMI": 0.5979,
+        "AMI": 0.5802,
+        "LMI": 0.1212,
+        "PMI": 0.0
+      },
+      "recall_ci95_exact": {
+        "NORM": [
+          0.9136,
+          0.9247
+        ],
+        "IMI": [
+          0.5795,
+          0.6162
+        ],
+        "AMI": [
+          0.5599,
+          0.6003
+        ],
+        "LMI": [
+          0.0709,
+          0.1894
+        ],
+        "PMI": [
+          0.0,
+          0.2316
+        ]
+      },
+      "balanced": 0.4437
+    },
+    "unig:rf": {
+      "extractor": "unig",
+      "model": "rf",
+      "overall": 0.8647,
+      "per_class_recall": {
+        "NORM": 0.9685,
+        "IMI": 0.6878,
+        "AMI": 0.7071,
+        "LMI": 0.0,
+        "PMI": 0.0
+      },
+      "recall_ci95_exact": {
+        "NORM": [
+          0.9648,
+          0.9719
+        ],
+        "IMI": [
+          0.6702,
+          0.705
+        ],
+        "AMI": [
+          0.6882,
+          0.7255
+        ],
+        "LMI": [
+          0.0,
+          0.0276
+        ],
+        "PMI": [
+          0.0,
+          0.2316
+        ]
+      },
+      "balanced": 0.4727,
+      "per_class_auroc": {
+        "NORM": 0.9528,
+        "IMI": 0.9294,
+        "AMI": 0.9444,
+        "LMI": 0.8692,
+        "PMI": 0.8255
+      },
+      "auroc_ci95_patient_boot": {
+        "NORM": [
+          0.9483,
+          0.9566
+        ],
+        "IMI": [
+          0.9232,
+          0.9348
+        ],
+        "AMI": [
+          0.9385,
+          0.9499
+        ],
+        "LMI": [
+          0.8367,
+          0.9
+        ],
+        "PMI": [
+          0.6731,
+          0.9445
+        ]
+      },
+      "macro_auroc": 0.9042
+    },
+    "unig:rf_bal": {
+      "extractor": "unig",
+      "model": "rf_bal",
+      "overall": 0.8532,
+      "per_class_recall": {
+        "NORM": 0.9254,
+        "IMI": 0.7433,
+        "AMI": 0.7406,
+        "LMI": 0.053,
+        "PMI": 0.0714
+      },
+      "recall_ci95_exact": {
+        "NORM": [
+          0.9199,
+          0.9306
+        ],
+        "IMI": [
+          0.7267,
+          0.7594
+        ],
+        "AMI": [
+          0.7223,
+          0.7583
+        ],
+        "LMI": [
+          0.0216,
+          0.1062
+        ],
+        "PMI": [
+          0.0018,
+          0.3387
+        ]
+      },
+      "balanced": 0.5067,
+      "per_class_auroc": {
+        "NORM": 0.9532,
+        "IMI": 0.9311,
+        "AMI": 0.9438,
+        "LMI": 0.9061,
+        "PMI": 0.8184
+      },
+      "auroc_ci95_patient_boot": {
+        "NORM": [
+          0.9491,
+          0.957
+        ],
+        "IMI": [
+          0.9254,
+          0.9364
+        ],
+        "AMI": [
+          0.9382,
+          0.949
+        ],
+        "LMI": [
+          0.8794,
+          0.9315
+        ],
+        "PMI": [
+          0.6884,
+          0.9366
+        ]
+      },
+      "macro_auroc": 0.9105
+    },
+    "ecgdeli:1nn": {
+      "extractor": "ecgdeli",
+      "model": "1nn",
+      "overall": 0.7369,
+      "per_class_recall": {
+        "NORM": 0.8922,
+        "IMI": 0.4443,
+        "AMI": 0.4974,
+        "LMI": 0.0455,
+        "PMI": 0.0
+      },
+      "recall_ci95_exact": {
+        "NORM": [
+          0.8858,
+          0.8983
+        ],
+        "IMI": [
+          0.4258,
+          0.463
+        ],
+        "AMI": [
+          0.4769,
+          0.5179
+        ],
+        "LMI": [
+          0.0169,
+          0.0963
+        ],
+        "PMI": [
+          0.0,
+          0.2316
+        ]
+      },
+      "balanced": 0.3759
+    },
+    "ecgdeli:rf": {
+      "extractor": "ecgdeli",
+      "model": "rf",
+      "overall": 0.8343,
+      "per_class_recall": {
+        "NORM": 0.964,
+        "IMI": 0.5456,
+        "AMI": 0.7033,
+        "LMI": 0.0,
+        "PMI": 0.0
+      },
+      "recall_ci95_exact": {
+        "NORM": [
+          0.96,
+          0.9676
+        ],
+        "IMI": [
+          0.527,
+          0.5642
+        ],
+        "AMI": [
+          0.6843,
+          0.7217
+        ],
+        "LMI": [
+          0.0,
+          0.0276
+        ],
+        "PMI": [
+          0.0,
+          0.2316
+        ]
+      },
+      "balanced": 0.4426,
+      "per_class_auroc": {
+        "NORM": 0.9412,
+        "IMI": 0.898,
+        "AMI": 0.9498,
+        "LMI": 0.7998,
+        "PMI": 0.8328
+      },
+      "auroc_ci95_patient_boot": {
+        "NORM": [
+          0.937,
+          0.9452
+        ],
+        "IMI": [
+          0.8909,
+          0.9047
+        ],
+        "AMI": [
+          0.9454,
+          0.9543
+        ],
+        "LMI": [
+          0.755,
+          0.843
+        ],
+        "PMI": [
+          0.7102,
+          0.9448
+        ]
+      },
+      "macro_auroc": 0.8843
+    },
+    "ecgdeli:rf_bal": {
+      "extractor": "ecgdeli",
+      "model": "rf_bal",
+      "overall": 0.8247,
+      "per_class_recall": {
+        "NORM": 0.9035,
+        "IMI": 0.6309,
+        "AMI": 0.786,
+        "LMI": 0.0152,
+        "PMI": 0.0
+      },
+      "recall_ci95_exact": {
+        "NORM": [
+          0.8974,
+          0.9094
+        ],
+        "IMI": [
+          0.6127,
+          0.6488
+        ],
+        "AMI": [
+          0.7688,
+          0.8025
+        ],
+        "LMI": [
+          0.0018,
+          0.0537
+        ],
+        "PMI": [
+          0.0,
+          0.2316
+        ]
+      },
+      "balanced": 0.4671,
+      "per_class_auroc": {
+        "NORM": 0.9395,
+        "IMI": 0.9013,
+        "AMI": 0.9506,
+        "LMI": 0.8484,
+        "PMI": 0.8273
+      },
+      "auroc_ci95_patient_boot": {
+        "NORM": [
+          0.9351,
+          0.9436
+        ],
+        "IMI": [
+          0.8949,
+          0.9077
+        ],
+        "AMI": [
+          0.9463,
+          0.9548
+        ],
+        "LMI": [
+          0.8119,
+          0.8834
+        ],
+        "PMI": [
+          0.6784,
+          0.9505
+        ]
+      },
+      "macro_auroc": 0.8934
+    }
+  },
+  "agreement": {
+    "1nn:12sl-vs-unig": 0.8217,
+    "1nn:12sl-vs-ecgdeli": 0.7306,
+    "1nn:unig-vs-ecgdeli": 0.731,
+    "rf:12sl-vs-unig": 0.944,
+    "rf:12sl-vs-ecgdeli": 0.862,
+    "rf:unig-vs-ecgdeli": 0.8689,
+    "rf_bal:12sl-vs-unig": 0.9259,
+    "rf_bal:12sl-vs-ecgdeli": 0.8306,
+    "rf_bal:unig-vs-ecgdeli": 0.8313
+  }
+}

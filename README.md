@@ -1,82 +1,160 @@
-# Automated Myocardial Infarction Detection with Deep Learning
+# Myocardial infarction localisation from 12-lead ECG
 
-## Overview
+Given a resting 12-lead ECG, decide which region of the heart an infarction affected, or that there
+is none. PTB-XL labels ten outcomes: a normal record and nine infarct territories. Detecting that
+*an* infarction happened is largely solved; saying *where* is the harder question and is the one
+here.
 
-This GitHub project is a result of a graduate research practice that took place from March 1, 2022, to June 30, 2022, in the School of Computer Science & Engineering. The primary goal of this project was to develop a deep learning model for automated detection and localization of myocardial infarction (MI) using electrocardiogram (ECG) data. The dataset used for this research is the PTB-XL database, which contains ECG records from a variety of patients.
+This repository holds two versions of the same project. Version 1 is graduate research practice
+from 2022. Version 2 is a 2026 rebuild of the evaluation, on the same measurements, with the
+leakage removed and every record tested once.
 
-## Introduction
+**Version 1 reported 95.21% accuracy. That number is an artefact and should not be cited.** The
+oversampling that balanced the ten classes ran before the train/test split, so 70.1% of the test
+rows are bitwise-identical copies of training rows. Both versions are kept here, unmodified, with
+the analysis that separates them.
 
-Myocardial infarction (MI), commonly known as a heart attack, is a leading cause of death worldwide. Early and accurate diagnosis of MI is crucial for patient survival. ECGs play a significant role in diagnosing heart conditions. This project aimed to automate MI detection by developing a deep learning model.
+## The honest numbers
 
-## Data Source
+Leave-one-fold-out over PTB-XL's ten official patient-disjoint folds, 14,787 records from 13,273
+patients, every record tested exactly once.
 
-The ECG data for this project was sourced from the open-access PTB-XL database. It contains 12-lead ECG recordings from a diverse range of patients.
+| | value | baseline |
+|---|---:|---|
+| Overall accuracy | **82.94%** | 64.35% if you always answer NORM |
+| Balanced accuracy | **34.11%** | 10.00% chance across ten classes |
+| Macro AUROC | **0.906** | 0.500 |
+| Within-MI AUROC | **0.856** | 0.500 |
 
-You can access the dataset at [PTB-XL Dataset](https://physionet.org/content/ptb-xl/1.0.1/).
+Three numbers, not one, because they answer different questions when 64% of the data is a single
+class. Overall accuracy is flattered by the NORM majority. Balanced accuracy weights every
+territory equally. Within-MI AUROC drops the normal records entirely and asks the real localisation
+question: among patients who did have an infarction, does the model rank the correct territory
+above the others?
 
-## Data Processing and Feature Extraction
+The reading: these 36 measurements separate infarct territory well above chance and well below
+anything clinically useful.
 
-1. **Data Acquisition and Balancing**: The dataset consists of various diagnostic classes, but for this project, we focused on "NORM" (Normal ECG) and "MI" (Myocardial Infarction) records.
+**95.21% and 82.94% are not comparable.** The 2022 test set held roughly equal numbers of all ten
+classes, and that balance was manufactured by the duplication. PTB-XL actually holds 14 posterior
+infarction records against 9,516 normal ones. The figure that compares against a balanced ten-class
+claim is balanced accuracy, 34.11%.
 
-2. **Data Preprocessing**: The ECG records were downsampled to 1000 records for each class, ensuring a balanced dataset.
+## Check it yourself in ten seconds
 
-3. **Feature Extraction**: Time-domain features, such as T wave amplitude, Q wave amplitude, and ST deviation measure, were extracted for each beat in the ECG records, resulting in a 36-dimensional feature vector.
+```
+python analysis/leakage_proof.py
+```
 
-## Model Architecture
+Reads only the four `.npy` files version 1 committed in 2022, which are in this repository. No
+PhysioNet download, no notebook to run. It prints the duplicate count, the share of test rows that
+appear verbatim in training, and the accuracy of a 1-nearest-neighbour lookup on the original
+split.
 
-The model for automated MI detection was built using deep learning techniques, specifically a combination of 1D Convolutional Neural Networks (CNN) and Bidirectional Long Short-Term Memory (Bi-LSTM) networks.
+That last number is 95.49%. A lookup table with no training at all scores slightly higher than the
+network did, which is what a 70% duplicated test set does to a benchmark.
 
-1. **CNN Layers**: A total of eight 1D CNN layers were used to extract spatial features from the ECG data.
+## Layout
 
-2. **MaxPooling and Dropout**: MaxPooling layers were applied to downsample the feature maps, and dropout layers were used to prevent overfitting.
+```
+report/REPORT.md        The full write-up: method, rationale, every number, and the limits.
+                        Start here if you want the reasoning rather than the result.
 
-3. **Bi-LSTM Layers**: Three Bi-LSTM layers were used to capture sequential information in both forward and backward directions.
+v1_2022/                The original, unmodified.
+  Code/                 Both notebooks, as submitted.
+  committed_arrays/     The four .npy files from 2022. The evidence is in these.
+  README_ORIGINAL_2022.md   The original README, kept as written, 95.21% included.
+  1_Research_Report-_Sara_Undre.doc   The original report.
 
-4. **Output Layer**: The model output was passed through dense layers with ReLU activation and softmax activation in the final layer for multi-class classification.
+v2_2026/                The rebuild.
+  src/model_2022.py     The 2022 architecture ported to PyTorch, layer for layer.
+  src/train_arms.py     That architecture trained under three conditions.
+  src/evaluate.py       The ten-fold classical evaluation behind the table above.
+  src/build_features.py How the feature matrix was assembled, and from where.
+  results_10fold/       Full per-class tables with exact intervals.
+  results/              Per-epoch training curves for each arm.
 
-## Results
+analysis/               What separates the two versions.
+  leakage_proof.py      The ten-second check. Reads only the 2022 arrays.
+  honest_split.py       The same classical model under three different splits.
+  figures/              Per-class duplication against per-class reported accuracy.
+```
 
-The model was evaluated with a test dataset and achieved impressive accuracy:
+## What went wrong in 2022, in brief
 
-- **NORM (Normal ECG):** 86.46%
-- **MI (Myocardial Infarction) Subclasses:** Ranged from 84.0% to 100.0%
+Three mechanisms, which compound. The report covers each with the code that shows it.
 
-The overall average accuracy of the model was 95.21%.
+1. **Order of operations.** `SMOTENC` balanced all ten classes at cell 13 of the preprocessing
+   notebook; the train/test split happened at cell 15. Any copy made at 13 could place one instance
+   in training and another in test.
 
-## Usage
+2. **What was duplicated.** SMOTENC was applied to record *identifiers*, with the filename column
+   declared categorical. A synthetic row therefore inherited a filename that already existed, and
+   feature extraction re-read that same recording. The minority classes were padded by re-reading
+   whole recordings, which is why the duplicates are exact copies and not interpolated points.
 
-To use this project, follow these steps:
+3. **The test set was the validation set.** `fit()` received `validation_data=(X_test, y_test)` and
+   ran for 70 epochs, so the held-out set was scored every epoch and the run was watched against
+   it.
 
-1. **Data Download**: Download the PTB-XL dataset from [here](https://physionet.org/content/ptb-xl/1.0.1/).
+The strongest single piece of evidence is per-class. Across the ten classes, the accuracy reported
+in 2022 tracks how heavily that class was duplicated at **Pearson r = 0.9936** (Spearman rho =
+0.944, p = 3.9e-5). The five classes duplicated at 99% or above (ALMI, IPLMI, IPMI, LMI, PMI) all
+reported between 99.73% and 100.00%. The three left essentially unduplicated reported 84.07%
+(ASMI, 0.3% duplicated), 84.00% (IMI, 0%) and 86.46% (NORM, 0%).
 
-2. **Data Preprocessing**: Use the provided code to preprocess and balance the dataset.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="analysis/figures/duplication_vs_accuracy_dark.png">
+  <img alt="Per-class accuracy reported in 2022 plotted against the share of that class's test rows appearing verbatim in training. Pearson r is 0.9936." src="analysis/figures/duplication_vs_accuracy_light.png">
+</picture>
 
-3. **Model Training**: Train the deep learning model using the code provided in the repository.
+## One finding about the architecture
 
-4. **Model Evaluation**: Evaluate the model using your test data or the provided test dataset.
+Every `Conv1D` in the 2022 model uses `kernel_size=1` and every `MaxPooling1D` uses `pool_size=1`.
+A width-1 kernel over a single input channel reads one feature at a time and cannot combine two, so
+the eight convolutional layers are a position-wise perceptron applied to each of the 36 features
+independently, and all four pooling layers are no-ops. The 2022 report describes those layers as
+extracting "spatial features". They do not.
 
-## Learnings
+`v2_2026/src/model_2022.py` demonstrates this instead of asserting it: run the file and it permutes
+the 36 input positions, then checks that the convolutional stack's output is permuted the same way.
 
-During the research practice, the following skills and knowledge were acquired:
+## What the rebuild does differently
 
-- Data processing and analysis in Python.
-- Building and training deep learning models.
-- Signal data analysis.
-- Understanding the ECG waveform and its components.
-- Research on myocardial infarction and ECG interpretation.
+| | 2022 | 2026 |
+|---|---|---|
+| Split unit | beats, after oversampling | patients, PTB-XL official folds |
+| Class imbalance | duplicate rows, before splitting | weight the loss, inside training only |
+| Transforms fitted on | everything | training rows only |
+| Records tested | once per split | every record exactly once |
+| Model selection | the test set | a separate validation fold |
+| Per-class intervals | none | Clopper-Pearson exact |
+| Feature extractors | one | three independent programs, cross-checked |
 
-## Further Improvements
+The three extractors matter. 12SL, the University of Glasgow algorithm and ECGDeli were written by
+unrelated groups, and the rebuild runs all three. Their overall accuracies agree within 0.3 points
+and their AUROCs within 0.003, so the result is a property of the measurements and not of one
+vendor's software.
 
-This project is a solid foundation for automated MI detection, but there is always room for improvement. Future enhancements may include:
+## Honest limits
 
-- Fine-tuning hyperparameters for better performance.
-- Exploring additional features or data sources.
-- Enhancing the model's robustness and efficiency.
+- The 2022 network's true accuracy cannot be recovered. The model was never saved, no seed was
+  recorded, and the training cell carries `execution_count: 59` with a first-epoch training
+  accuracy of 0.9975, so the saved log is a continuation of earlier runs of unknown length. It can
+  only be rebuilt and retrained, which `train_arms.py` does.
+- Beat-level leakage cannot be measured from the committed arrays, because the identifier column
+  was deleted before saving. Every corrected number computed from those arrays is an upper bound.
+- 82.94% is not claimed to be good. No clinical benchmark is cited, and the ten-class task is partly
+  a question about PTB-XL's annotation, so it is not a clinical claim.
+- Nothing here tests whether a model reading the raw waveform would do better. These are three
+  measurements per lead from an averaged beat.
 
+## Data and licence
 
-## Acknowledgments
+PTB-XL from PhysioNet, CC BY 4.0. The PTB-XL+ feature sets are published by the same group; the
+three extraction programs are independent of this work and of each other. Code in this repository
+is under the licence in `LICENSE`.
 
-- [PhysioNet](https://physionet.org) for providing the PTB-XL dataset.
-  
-Please feel free to contribute, suggest improvements, or use this project for your own research and applications related to myocardial infarction detection. Thank you for your interest and support!
-
+The 2022 work was graduate research practice at the School of Computer Science and Engineering,
+South China University of Technology, March to June 2022. It was assessed as coursework and was
+never submitted for publication, so nothing was retracted or withdrawn.

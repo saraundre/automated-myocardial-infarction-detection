@@ -1,0 +1,36 @@
+{
+ "arm": "control",
+ "epochs_requested": 70,
+ "seed": 0,
+ "n_train": 28264,
+ "n_test": 9421,
+ "n_val": 0,
+ "batch_size": 128,
+ "class_weighted": false,
+ "early_stopping_patience": null,
+ "notes": [
+  "Committed 2022 arrays used as-is, no scaling, no imputation.",
+  "70 fixed epochs and no early stopping, as in 2022.",
+  "Oversampling already present in these arrays and precedes the split.",
+  "This arm is an instrument check, not an estimate of performance."
+ ],
+ "curve": [
+  {
+   "epoch": 1,
+   "train_loss": 8.963335924772105,
+   "epoch_seconds": 184.7,
+   "test_overall": 0.23882814987793227,
+   "test_balanced": 0.23487344028134033,
+   "test_macro_auroc": 0.7880624167400176
+  },
+  {
+   "epoch": 2,
+   "train_loss": 7.045062754264203,
+   "epoch_seconds": 187.4,
+   "test_overall": 0.4298906697802781,
+   "test_balanced": 0.4263209321481763,
+   "test_macro_auroc": 0.8505114933388706
+  }
+ ],
+ "elapsed_seconds": 397.9
+}

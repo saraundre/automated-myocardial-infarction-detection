@@ -1,0 +1,10 @@
+# Pinned to what the 2026 results were produced with.
+# torch is needed only by v2_2026/src/train_arms.py and model_2022.py.
+# Everything else, including the ten-second leakage check and the ten-fold
+# evaluation, runs without it.
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+pandas==3.1.2
+matplotlib
+torch==2.16.0
