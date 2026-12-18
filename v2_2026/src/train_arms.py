@@ -196,7 +196,7 @@ def evaluate(net, X, y, names, batch=512):
 def train(net, Xtr, ytr, Xte, yte, names, tag, epochs=EPOCHS,
           class_weight=None, Xva=None, yva=None, patience=None, notes=None,
           select_on="balanced"):
-    """Train and record a curve. Writes ../results/arm_<tag>.json after each epoch.
+    """Train and record a curve. Writes ../results_neural/arm_<tag>.json after each epoch.
 
     class_weight
         Per-class multipliers for the loss. Used by the clean arm, where NORM
