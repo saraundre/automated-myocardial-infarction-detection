@@ -12,25 +12,21 @@
   "Committed 2022 arrays used as-is, no scaling, no imputation.",
   "70 fixed epochs and no early stopping, as in 2022.",
   "Oversampling already present in these arrays and precedes the split.",
-  "This arm is an instrument check, not an estimate of performance."
+  "This arm is an instrument check, not an estimate of performance.",
+  "PASS RULE, fixed before the run: the port passes if test accuracy reaches the low 90s or above, which is the regime a 70.1% duplicated test set makes available and which a 1-NN lookup attains at 95.49%. It is NOT required to hit 95.21% exactly: the 2022 seed was never recorded and its training cell carries execution_count 59 with a first-epoch training accuracy of 0.9975, so that run was a continuation of unknown length and is not reproducible by anyone. A plateau well below the high 80s would indicate a broken port or optimiser, and would invalidate the other arms.",
+  "If accuracy is still climbing at epoch 70, continue from ckpt_control.pt rather than reporting the epoch-70 value as a ceiling."
  ],
  "curve": [
   {
    "epoch": 1,
    "train_loss": 8.963335924772105,
-   "epoch_seconds": 184.7,
+   "epoch_seconds": 190.3,
+   "train_overall": 0.24,
+   "train_balanced": 0.2358550156434165,
    "test_overall": 0.23882814987793227,
    "test_balanced": 0.23487344028134033,
    "test_macro_auroc": 0.7880624167400176
-  },
-  {
-   "epoch": 2,
-   "train_loss": 7.045062754264203,
-   "epoch_seconds": 187.4,
-   "test_overall": 0.4298906697802781,
-   "test_balanced": 0.4263209321481763,
-   "test_macro_auroc": 0.8505114933388706
   }
  ],
- "elapsed_seconds": 397.9
+ "elapsed_seconds": 210.6
 }

@@ -1,12 +1,28 @@
 # Version 1, 2022, kept unmodified
 
-Everything in this folder is as it was in 2022. Nothing has been corrected, rephrased or quietly
+The code in this folder is as it was in 2022. Nothing has been corrected, rephrased or quietly
 improved, including the parts that are wrong.
 
 That is deliberate. The analysis in `../analysis/` and the report in `../report/REPORT.md` make
 claims about this code, and a reader can only check those claims against the thing they describe.
 Editing the original to look better would destroy the evidence and leave the corrections resting on
 nothing but assertion.
+
+### Two deliberate exceptions, both for privacy and neither touching the code
+
+So that "unmodified" is a claim you can trust, here is exactly what was changed and why.
+
+1. **Three Colab metadata keys were removed from both notebooks**: `mount_file_id`,
+   `authorship_tag` and `provenance`. `mount_file_id` is a Google Drive file identifier tied to a
+   personal account and has no bearing on the code. **Every code cell, markdown cell and stored
+   output is bit-identical to the 2022 file**, which you can confirm by hashing the concatenated
+   cell sources against the copy in any earlier clone.
+
+2. **The original report document is not published here.** Its cover page carries a university ID
+   number. The numbers it reported are reproduced below and quoted throughout
+   `../report/REPORT.md`, so nothing load-bearing is missing. It is available on request.
+
+The four `.npy` arrays, which are the actual evidence, are byte-identical and untouched.
 
 ## Contents
 
@@ -16,7 +32,7 @@ nothing but assertion.
 | `Code/FR_MI_Localization.ipynb` | The CNN and Bi-LSTM. The architecture is cell 6; the `fit()` call with `validation_data=(X_test, y_test)` is cell 7. |
 | `committed_arrays/` | `XTrain.npy`, `XTest.npy`, `yTrain.npy`, `yTest.npy`, exactly as committed in 2022. |
 | `README_ORIGINAL_2022.md` | The original README, 95.21% included. |
-| `1_Research_Report-_Sara_Undre.doc` | The original report, as submitted. |
+| `ptbxl_metadata/` | The two PTB-XL CSVs the notebooks read, so the labelling step can be rerun. |
 
 ## The arrays are the evidence
 

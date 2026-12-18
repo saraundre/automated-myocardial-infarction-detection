@@ -11,9 +11,9 @@ something. Full reasoning in `../report/REPORT.md`.
 | `src/evaluate.py` | The ten-fold classical evaluation. Three extractors by three decision rules, exact per-class intervals, two AUROCs. This produces the headline table. | minutes |
 | `src/model_2022.py` | The 2022 Keras architecture ported to PyTorch layer for layer. Run it directly for a self-check. | seconds |
 | `src/train_arms.py` | That architecture trained under three conditions, one change at a time. | hours on CPU |
-| `src/confusion.py` | Where the errors go, which pairs of territories get confused. | minutes |
-| `src/localisation_levels.py` | The same evaluation at coarser groupings of territory. | minutes |
-| `src/label_provenance.py` | Where each label came from in PTB-XL, and how many records carry a competing code. | minutes |
+| `src/confusion.py` | Separates the two reasons a recall can be 0%: the model predicts the class but always on the wrong records, or it never predicts the class at all. Also measures how often a wrong answer at least lands in the right territory. | minutes |
+| `src/localisation_levels.py` | Three nested AUROCs, each printed beside the score an easier task would earn for free, so a number can be judged against what it is worth by accident. | minutes |
+| `src/label_provenance.py` | What testing on all ten folds costs in label quality, and re-scores the same predictions on human-validated records only. | minutes |
 | `src/make_figures.py` | Figures, light and dark. | seconds |
 
 ## The protocol, and why each piece is there

@@ -16,8 +16,18 @@ territories (IMI, ASMI, ILMI, AMI, ALMI, LMI, IPLMI, IPMI, PMI). Detecting that 
 happened is a two-class problem and is largely solved. Saying *where* is the harder question and is
 the one here.
 
-Both versions use the same input: three measurements per lead, taken from the averaged beat, giving
-36 numbers per record.
+Both versions read the same three quantities per lead, giving 36 numbers. They do not read them the
+same way, and the difference matters enough to state up front:
+
+- **2022** measured them per BEAT, on each lead filtered with a second-order Butterworth at 0.5 Hz
+  and 40 Hz corners, keeping up to 16 beats per recording. One recording produced up to 16 rows.
+- **2026** uses the PTB-XL+ reference extractions, which are one row per RECORDING, from the
+  averaged beat.
+
+So the accurate description is "the same 36 quantities, a different extractor and a different
+unit", and not "the same features". The ST feature in particular is not an identical measurement:
+2022 computed it as the detrended signal at QRS onset minus the signal at QRS offset, while 12SL
+reports its own ST amplitude and ECGDeli reports ST elevation.
 
 | | Q wave amplitude | T wave amplitude | ST segment |
 |---|---|---|---|
@@ -38,11 +48,18 @@ cited. The rebuild measures the same task on the same measurements with the leak
 | Split unit | beats, after oversampling | patients, PTB-XL official folds |
 | Test rows identical to a training row | **70.1%** | 0 |
 | Every record tested once | no | yes |
-| Overall accuracy | 95.21% | **82.94%** |
-| Balanced accuracy | not reported | **34.11%** |
-| Macro AUROC | not reported | **0.906** |
-| Within-MI AUROC | not reported | **0.856** |
 | Per-class intervals | none | Clopper-Pearson exact |
+
+Scores, with the rebuild shown as the two configurations it reports together. Both are 12SL
+features with a random forest, differing only in the decision rule. Quoting the better cell of each
+row would be the same error this report is about, so both columns are given.
+
+| | 2022 | rebuild, natural prior | rebuild, balanced weights |
+|---|---:|---:|---:|
+| Overall accuracy | 95.21% | **82.94%** | 80.46% |
+| Balanced accuracy | not reported | 26.97% | **34.11%** |
+| Macro AUROC | not reported | **0.9059** | 0.9036 |
+| Within-MI AUROC | not reported | 0.8288 | **0.8520** |
 
 The two accuracy figures are not comparable, and the report returns to this in section 6. The 2022
 test set had been made nearly balanced across ten classes by the duplication itself, so 95.21% was
@@ -50,10 +67,13 @@ measured against a 10% chance baseline. The rebuild's test set carries the real 
 so its 82.94% is measured against a 64.35% baseline. The quantity that compares against a balanced
 ten-class claim is balanced accuracy, and that is 34.11%.
 
-The honest reading of the rebuild is that these 36 measurements separate infarct territory well
-above chance and well below any clinical standard. Macro AUROC 0.906 is a real signal. Balanced
-accuracy 34.11% against a 10% floor says the signal is thin once every territory has to count
-equally.
+The honest reading of the rebuild: these 36 measurements carry real signal about infarct territory,
+and it shows most clearly in ranking. Macro AUROC 0.9059 and within-MI AUROC 0.8520 are well above
+the 0.500 floor, and within-MI AUROC is the strict test, since it discards the normal records that
+flatter a one-vs-rest average. Turning that ranking into a ten-way decision is the harder step:
+balanced accuracy of 34.11% against a 10% floor is three times chance and nowhere near a usable
+classifier. Three of the ten territories have fewer than 60 records in all of PTB-XL, which bounds
+what any method can show on them.
 
 ## 3. The 2022 version
 
@@ -366,8 +386,11 @@ fixed is what the `grouped` arm measures.
 - 70.1% of 2022 test rows appear verbatim in its training set, from the committed arrays.
 - Per-class reported accuracy tracks per-class duplication at r = 0.9936.
 - A 1-NN lookup matches the reported network accuracy on the original split.
-- On patient-disjoint folds with no duplication, these 36 measurements give 82.94% overall, 34.11%
-  balanced and 0.906 macro AUROC, consistently across three independent extraction programs.
+- On patient-disjoint folds with no duplication, these 36 measurements give 82.94% overall accuracy
+  and 0.9059 macro AUROC under the natural prior, or 34.11% balanced accuracy and 0.8520 within-MI
+  AUROC under balanced class weights. These are two configurations of one model, not one result,
+  and the gap between them is the decision rule. Both hold across three independent extraction
+  programs.
 - The 2022 convolutional stack cannot combine features, by construction and by direct test.
 
 **Not established.**

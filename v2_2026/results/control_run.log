@@ -1,4 +1,0 @@
-=== ARM 1: control. Reproducing 2022 on the committed arrays. ===
-    Not a result. An instrument check: expect roughly 95%.
-[control] epoch 1/70 loss 8.9633 test_acc 0.2388 bal 0.2349 (184.7s)
-[control] epoch 2/70 loss 7.0451 test_acc 0.4299 bal 0.4263 (187.4s)

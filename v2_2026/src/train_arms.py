@@ -99,7 +99,9 @@ from model_2022 import (  # noqa: E402
 HERE = os.path.dirname(os.path.abspath(__file__))
 RESULTS = os.path.join(HERE, "..", "results")
 ARRAYS_2022 = os.path.join(HERE, "..", "..", "v1_2022", "committed_arrays")
-FEATURES_CLEAN = os.path.join(HERE, "..", "..", "..", "rebuild", "features.npz")
+# The committed copy inside this repository, so a fresh clone runs without
+# anything outside it. build_features.py can regenerate it from PTB-XL+.
+FEATURES_CLEAN = os.path.join(HERE, "..", "features.npz")
 
 # The class order of the committed 2022 label encoding. It is alphabetical
 # because the 2022 code used sklearn's LabelEncoder, which sorts. This is NOT
@@ -229,6 +231,10 @@ def train(net, Xtr, ytr, Xte, yte, names, tag, epochs=EPOCHS,
 
     best_score, best_state, best_epoch, since = -1.0, None, -1, 0
     order = np.arange(len(Xtr))
+    # Fixed probe subset for the per-epoch training accuracy. Drawn once with a
+    # dedicated generator so it does not disturb the shuffling stream.
+    tr_probe = np.random.RandomState(SEED).choice(
+        len(Xtr), size=min(5000, len(Xtr)), replace=False)
     t_start = time.time()
 
     for ep in range(epochs):
@@ -254,6 +260,23 @@ def train(net, Xtr, ytr, Xte, yte, names, tag, epochs=EPOCHS,
 
         row = {"epoch": ep + 1, "train_loss": tot / max(seen, 1),
                "epoch_seconds": round(time.time() - t0, 1)}
+
+        # Training accuracy, scored in eval mode on a fixed subsample of the
+        # training rows.
+        #
+        # Why it is here: the only surviving evidence of the 2022 run is its
+        # saved log, which prints `accuracy: 0.9975 - val_accuracy: 0.9414`.
+        # Without a training accuracy on this side there is nothing to compare
+        # that against, and the control arm could not be judged at all.
+        #
+        # Why a subsample: scoring all 28,264 training rows every epoch adds
+        # about 35% to the epoch. A fixed 5,000-row subsample gives the
+        # accuracy to well under a percentage point, which is far finer than
+        # any comparison being made here. The subset is drawn once, outside the
+        # loop, so the curve is not noisy from resampling.
+        _, _, mtr = evaluate(net, Xtr[tr_probe], ytr[tr_probe], names)
+        row["train_overall"] = mtr["overall"]
+        row["train_balanced"] = mtr["balanced"]
 
         # Score the test fold every epoch for the CURVE only. For the control
         # arm this mirrors 2022, which watched its test set during training.
@@ -284,6 +307,16 @@ def train(net, Xtr, ytr, Xte, yte, names, tag, epochs=EPOCHS,
         print(f"[{tag}] epoch {ep+1}/{epochs} loss {row['train_loss']:.4f} "
               f"test_acc {row['test_overall']:.4f} bal {row['test_balanced']:.4f} "
               f"({row['epoch_seconds']}s)", flush=True)
+
+        # Checkpoint every tenth epoch and on the last one, so a run that is
+        # still improving at epoch 70 can be continued instead of restarted.
+        # The 2022 number came from a continued run of unknown length, so
+        # "stopped at 70 and still climbing" is a real possibility that has to
+        # be recoverable.
+        if (ep + 1) % 10 == 0 or ep + 1 == epochs:
+            torch.save({"epoch": ep + 1, "state_dict": net.state_dict(),
+                        "optimizer": opt.state_dict()},
+                       os.path.join(RESULTS, f"ckpt_{tag}.pt"))
 
         if patience is not None and since >= patience:
             print(f"[{tag}] early stop at epoch {ep+1}; best val epoch {best_epoch}", flush=True)
@@ -374,11 +407,65 @@ def load_clean():
     names_in = list(d["names_12sl"])
     lab, fold, pid = d["label"], d["strat_fold"], d["patient_id"]
 
-    # The Bi-LSTM reads the 36 features as a sequence, so their ORDER is part of
-    # the model. Assert the clean set is in the 2022 order rather than assume it.
-    expect = ([f"Q_Amp_{l}" for l in ["I","II","III","aVR","aVL","aVF","V1","V2","V3","V4","V5","V6"]]
-              + [f"T_Amp_{l}" for l in ["I","II","III","aVR","aVL","aVF","V1","V2","V3","V4","V5","V6"]])
-    assert names_in[:24] == expect, f"feature order differs from 2022: {names_in[:24]}"
+    # ------------------------------------------------------------------
+    # FEATURE ORDER. This block is load-bearing and is easy to get wrong.
+    #
+    # The Bi-LSTM reads the 36 features as a sequence, so their order is part
+    # of the model. Feeding the same 36 numbers in a different order gives a
+    # different model, and the comparison against 2022 would be void.
+    #
+    # The two sets are ordered differently, which was checked by reading the
+    # 2022 code and not by assuming:
+    #
+    #   2022, from final_data_return() in FR_datapreprocessing.ipynb, is
+    #   LEAD-MAJOR with (ST, Q, T) inside each lead. The loop is
+    #       for y in range(12):            # leads
+    #           append(first_feat)         # ST deviation
+    #           append(second_feat)        # Q amplitude
+    #           append(third_feat)         # T amplitude
+    #   so index 3i is lead i's ST, 3i+1 its Q, 3i+2 its T.
+    #
+    #   PTB-XL+, as loaded here, is MEASUREMENT-MAJOR: twelve Q_Amp, then
+    #   twelve T_Amp, then twelve ST.
+    #
+    # Lead order agrees between them. The 2022 loop walks the WFDB signal
+    # columns, which PTB-XL stores as I, II, III, aVR, aVL, aVF, V1 to V6, and
+    # that is the order in names_12sl.
+    #
+    # So the clean columns are permuted into the 2022 layout below. Without
+    # this the clean arm would be a different architecture reading a different
+    # sequence, and any difference in score could not be attributed to the
+    # split.
+    # ------------------------------------------------------------------
+    LEADS = ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"]
+    expect = ([f"Q_Amp_{l}" for l in LEADS] + [f"T_Amp_{l}" for l in LEADS])
+    assert names_in[:24] == expect, f"unexpected clean feature order: {names_in[:24]}"
+    assert len(names_in) == 36, f"expected 36 features, got {len(names_in)}"
+
+    # Build the 2022 layout: for each lead, ST then Q then T.
+    perm, perm_names = [], []
+    for i in range(12):
+        for block in (24, 0, 12):          # ST at 24+i, Q at i, T at 12+i
+            perm.append(block + i)
+            perm_names.append(names_in[block + i])
+    X = X[:, perm]
+
+    # Check the permutation produced what it claims: lead-major, ST then Q then
+    # T inside each lead. An off-by-one here would be silent and would quietly
+    # void the comparison, so it is asserted and not trusted.
+    assert perm_names[:6] == ["ST_Amp_I", "Q_Amp_I", "T_Amp_I",
+                             "ST_Amp_II", "Q_Amp_II", "T_Amp_II"], perm_names[:6]
+    assert [n.split("_")[-1] for n in perm_names[:3]] == ["I", "I", "I"], perm_names[:3]
+    assert len(set(perm)) == 36, "permutation is not a bijection"
+
+    # One honest caveat, recorded here because the report repeats it. The three
+    # quantities are the same three a cardiologist reads, but they are not
+    # identical measurements across the two versions. 2022 computed ST as
+    # (signal at QRS onset) minus (signal at QRS offset) on a detrended beat,
+    # while 12SL reports its own ST amplitude from the averaged beat. 2022 also
+    # worked per BEAT, up to 16 per recording, while these features are one row
+    # per RECORDING. So "same 36 quantities, different extractor and different
+    # unit" is the accurate description, not "same features".
 
     y = np.array([NAMES_CLEAN.index(s) for s in lab], dtype=np.int64)
     tr, va, te = np.isin(fold, range(1, 9)), fold == 9, fold == 10
@@ -414,7 +501,19 @@ def main(which):
                   "Committed 2022 arrays used as-is, no scaling, no imputation.",
                   "70 fixed epochs and no early stopping, as in 2022.",
                   "Oversampling already present in these arrays and precedes the split.",
-                  "This arm is an instrument check, not an estimate of performance."])
+                  "This arm is an instrument check, not an estimate of performance.",
+                  "PASS RULE, fixed before the run: the port passes if test accuracy "
+                  "reaches the low 90s or above, which is the regime a 70.1% duplicated "
+                  "test set makes available and which a 1-NN lookup attains at 95.49%. "
+                  "It is NOT required to hit 95.21% exactly: the 2022 seed was never "
+                  "recorded and its training cell carries execution_count 59 with a "
+                  "first-epoch training accuracy of 0.9975, so that run was a "
+                  "continuation of unknown length and is not reproducible by anyone. "
+                  "A plateau well below the high 80s would indicate a broken port or "
+                  "optimiser, and would invalidate the other arms.",
+                  "If accuracy is still climbing at epoch 70, continue from "
+                  "ckpt_control.pt rather than reporting the epoch-70 value as a "
+                  "ceiling."])
 
     if which in ("grouped", "all"):
         print("=== ARM 2: grouped. Same 2022 features, split so no vector straddles it. ===")

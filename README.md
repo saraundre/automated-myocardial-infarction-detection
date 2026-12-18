@@ -19,26 +19,76 @@ the analysis that separates them.
 Leave-one-fold-out over PTB-XL's ten official patient-disjoint folds, 14,787 records from 13,273
 patients, every record tested exactly once.
 
-| | value | baseline |
-|---|---:|---|
-| Overall accuracy | **82.94%** | 64.35% if you always answer NORM |
-| Balanced accuracy | **34.11%** | 10.00% chance across ten classes |
-| Macro AUROC | **0.906** | 0.500 |
-| Within-MI AUROC | **0.856** | 0.500 |
+Two configurations, reported together. Both use the 12SL features and a random forest; they differ
+only in the decision rule. Picking whichever row looked better per metric would repeat the error
+this repository is about, so both are given in full.
 
-Three numbers, not one, because they answer different questions when 64% of the data is a single
+| | natural prior | balanced class weights | baseline |
+|---|---:|---:|---|
+| Overall accuracy | **82.94%** | 80.46% | 64.35% if you always answer NORM |
+| Balanced accuracy | 26.97% | **34.11%** | 10.00% chance across ten classes |
+| Macro AUROC | **0.9059** | 0.9036 | 0.500 |
+| Within-MI AUROC | 0.8288 | **0.8520** | 0.500 |
+
+Four numbers, not one, because they answer different questions when 64% of the data is a single
 class. Overall accuracy is flattered by the NORM majority. Balanced accuracy weights every
 territory equally. Within-MI AUROC drops the normal records entirely and asks the real localisation
 question: among patients who did have an infarction, does the model rank the correct territory
 above the others?
 
-The reading: these 36 measurements separate infarct territory well above chance and well below
-anything clinically useful.
+The decision rule is the trade: weighting the classes costs 2.5 points of overall accuracy and buys
+7.1 points of balanced accuracy and 2.3 of within-MI AUROC. Neither column is the answer on its own.
+
+The reading: these 36 measurements carry real signal about infarct territory, and ranking is where
+it shows. AUROC near 0.91 overall and 0.85 within infarctions is well above chance. Balanced
+accuracy in the thirties says that turning the ranking into a ten-way decision is much harder,
+mostly because three of the ten territories have fewer than 60 records each in all of PTB-XL:
+IPLMI has 50, IPMI has 30 and PMI has 14.
 
 **95.21% and 82.94% are not comparable.** The 2022 test set held roughly equal numbers of all ten
 classes, and that balance was manufactured by the duplication. PTB-XL actually holds 14 posterior
 infarction records against 9,516 normal ones. The figure that compares against a balanced ten-class
 claim is balanced accuracy, 34.11%.
+
+## How well does it actually localise
+
+A single accuracy figure hides the thing worth knowing, because each way of scoring this task can
+be earned by an easier task than it appears to measure. So the rebuild scores three nested
+questions and prints each beside what an easier task would earn for free.
+
+| level | the question it asks | 12SL + RF |
+|---|---|---:|
+| one-vs-rest, all records | can it tell this territory from everything else? | 0.906 macro |
+| within infarctions | with the normal records dropped, can it tell this territory from other infarctions? | 0.784 to 0.880 across 9 |
+| within anatomical siblings | can it tell this territory from its immediate neighbours in the same region? | **0.606 to 0.846 across 7** |
+
+Seven of the nine infarct territories have anatomical siblings. LMI and PMI have none, so for them
+the within-infarction score is already the finest question available.
+
+Level one is flattered badly. Because 64.4% of any rare territory's negatives are normal records, a
+model that separates infarction from normal perfectly and localises at chance already scores about
+0.82 here. Level three is the honest localisation question, and it is where the task gets hard:
+telling inferior from infero-lateral, or anteroseptal from anterior, runs between 0.61 and 0.85
+depending on the territory.
+
+**Grouping the ten statement codes into five anatomical regions is the better-posed task**, and it
+scores better. IPLMI and IPMI overlap anatomically with IMI and PMI, so the ten-way split partly
+asks a question about PTB-XL's annotation vocabulary instead of about the heart.
+
+| five regions: NORM, IMI, AMI, LMI, PMI | overall | balanced | macro AUROC |
+|---|---:|---:|---:|
+| 12SL + RF | **86.77%** | 47.70% | 0.9049 |
+| UniG + RF, balanced weights | 85.32% | **50.67%** | **0.9105** |
+
+Balanced accuracy of 50.67% against a 20% chance floor, with AUROC 0.9105, is the strongest honest
+result in this repository.
+
+One caveat on the ten-fold protocol, which the rebuild measures instead of ignoring. PTB-XL's
+canonical protocol tests on folds 9 and 10 only. Testing on all ten buys 14 PMI records instead of
+2, and it costs label quality: 3,626 of the 14,787 records (24.5%) were never validated by a human,
+every one of them was recorded on a single device, and folds 9 and 10 contain none of them. So
+eight of the ten test folds carry labels no human checked, confounded with one recording device.
+`v2_2026/src/label_provenance.py` re-scores the same predictions on validated records only.
 
 ## Check it yourself in ten seconds
 
@@ -125,11 +175,11 @@ the 36 input positions, then checks that the convolutional stack's output is per
 |---|---|---|
 | Split unit | beats, after oversampling | patients, PTB-XL official folds |
 | Class imbalance | duplicate rows, before splitting | weight the loss, inside training only |
-| Transforms fitted on | everything | training rows only |
+| Transforms | none applied | imputation and scaling, fitted on training rows only |
 | Records tested | once per split | every record exactly once |
-| Model selection | the test set | a separate validation fold |
+| Model selection | none; the test set was passed as `validation_data` and watched for 70 epochs | a separate validation fold, with the test fold read once |
 | Per-class intervals | none | Clopper-Pearson exact |
-| Feature extractors | one | three independent programs, cross-checked |
+| Feature extractors | one, written for the project | three independent programs, cross-checked |
 
 The three extractors matter. 12SL, the University of Glasgow algorithm and ECGDeli were written by
 unrelated groups, and the rebuild runs all three. Their overall accuracies agree within 0.3 points
