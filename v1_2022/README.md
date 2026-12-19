@@ -8,17 +8,25 @@ claims about this code, and a reader can only check those claims against the thi
 Editing the original to look better would destroy the evidence and leave the corrections resting on
 nothing but assertion.
 
-### Two deliberate exceptions, both for privacy and neither touching the code
+### Three deliberate exceptions, all for privacy and none touching the logic
 
 So that "unmodified" is a claim you can trust, here is exactly what was changed and why.
 
-1. **Three Colab metadata keys were removed from both notebooks**: `mount_file_id`,
-   `authorship_tag` and `provenance`. `mount_file_id` is a Google Drive file identifier tied to a
-   personal account and has no bearing on the code. **Every code cell, markdown cell and stored
-   output is bit-identical to the 2022 file**, which you can confirm by hashing the concatenated
-   cell sources against the copy in any earlier clone.
+1. **Identifying Colab metadata was removed from both notebooks.** Three keys went first:
+   `mount_file_id`, `authorship_tag` and `provenance`, where `mount_file_id` is a Google Drive file
+   identifier tied to a personal account. Then the `user` object inside `executionInfo`, in 29
+   cells across the two notebooks, which held a Google account display name and a 20 digit account
+   identifier. The rest of `executionInfo` is untouched, so each cell still records its status, its
+   timestamp and how long it ran, and you can still read off when the pipeline was executed in June
+   2022. **Every stored output is bit-identical to the 2022 file**, and so is every cell source bar
+   the one in point 2.
 
-2. **The original report document is not published here.** Its cover page carries a university ID
+2. **One commented-out link was deleted**, the last line of cell 21 in `FR_MI_Localization.ipynb`.
+   It was a `colab.research.google.com/drive/` URL pointing into a personal Drive. Being a comment,
+   it never ran, so no behaviour changes. The reference above it, to the Towards Data Science
+   article the imbalance handling came from, is still there.
+
+3. **The original report document is not published here.** Its cover page carries a university ID
    number. The numbers it reported are reproduced below and quoted throughout
    `../report/REPORT.md`, so nothing load-bearing is missing. It is available on request.
 
