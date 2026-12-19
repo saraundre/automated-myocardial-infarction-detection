@@ -36,5 +36,35 @@ International (CC BY 4.0):
                               redistributed byte for byte rather than adapted.
   v2_2026/features.npz        Adapted Material of both PTB-XL and PTB-XL+.
 
+It also does NOT cover the following, which came from a separate MIT licensed
+project and carry that project's notice rather than this one:
+
+  v1_2022/committed_arrays/   All four .npy files are byte-identical to the
+                              EXTRACTED FEATURE-DATA/ files in the repository below.
+  v1_2022/Code/               Both notebooks are adapted from that project's two
+                              notebooks.
+
+  https://github.com/harshraj3223/Automated-Detection-and-Localization-of-Myocardial-Infarction-Research-Project
+  MIT License. Copyright (c) 2021 Harsh Raj.
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
 NOTICE.md carries the attribution CC BY 4.0 requires, with the citations and
-DOIs, and records what each of those files contains.
+DOIs, records what each of those files contains, and sets out exactly which
+files are byte-identical to the MIT licensed project above.

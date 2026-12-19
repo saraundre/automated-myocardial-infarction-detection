@@ -577,6 +577,16 @@ never submitted for publication, so no paper was retracted and nothing was withd
 figure appears in the original report and README, both kept unchanged in `v1_2022/`, and should not
 be cited.
 
+The 2022 code and the arrays it was evaluated on came from a public MIT licensed project by
+Harsh Raj. All four files in `v1_2022/committed_arrays/` are byte-identical to that repository's
+`EXTRACTED FEATURE-DATA/` files, compared by git blob hash, so the arrays were not regenerated in
+2022; they were committed unchanged, and the 95.21% was computed on them. The two notebooks are
+adapted from that project's notebooks. The first `Readme.txt` of the 2022 repository credited it
+under "Code ref"; the 29 October 2023 rewrite of the README dropped that line, and
+[`../NOTICE.md`](../NOTICE.md) restores it with the notice MIT requires. None of the measurements
+in this report depend on who ran the pipeline, because every one of them is a statement about the
+arrays as committed. The credit does.
+
 PTB-XL is from PhysioNet under CC BY 4.0, and so is PTB-XL+. The three extraction programs
 (GE 12SL, University of Glasgow, ECGDeli) are independent of this work and of each other. Which
 files here are theirs rather than this project's, the citations their licence requires, and two

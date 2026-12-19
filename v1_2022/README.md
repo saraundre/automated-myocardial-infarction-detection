@@ -30,7 +30,10 @@ So that "unmodified" is a claim you can trust, here is exactly what was changed 
    number. The numbers it reported are reproduced below and quoted throughout
    `../report/REPORT.md`, so nothing load-bearing is missing. It is available on request.
 
-The four `.npy` arrays, which are the actual evidence, are byte-identical and untouched.
+The four `.npy` arrays, which are the actual evidence, are byte-identical and untouched. They are
+also byte-identical to the arrays in the MIT licensed project these notebooks are adapted from, so
+they were committed in 2022 rather than generated then. [`../NOTICE.md`](../NOTICE.md) section 4
+gives the hashes and the credit.
 
 ## Contents
 
