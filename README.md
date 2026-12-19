@@ -110,11 +110,14 @@ network did, which is what a 70% duplicated test set does to a benchmark.
 report/REPORT.md        The full write-up: method, rationale, every number, and the limits.
                         Start here if you want the reasoning rather than the result.
 
-v1_2022/                The original, unmodified.
+NOTICE.md               Which files belong to PTB-XL and PTB-XL+ rather than to this project,
+                        how to cite them, and what the data does and does not contain.
+
+v1_2022/                The original, with three privacy exceptions its README lists in full.
   Code/                 Both notebooks, as submitted.
   committed_arrays/     The four .npy files from 2022. The evidence is in these.
+  ptbxl_metadata/       The two PTB-XL CSVs the notebooks read, so labelling can be rerun.
   README_ORIGINAL_2022.md   The original README, kept as written, 95.21% included.
-  1_Research_Report-_Sara_Undre.doc   The original report.
 
 v2_2026/                The rebuild.
   src/model_2022.py     The 2022 architecture ported to PyTorch, layer for layer.
@@ -203,9 +206,11 @@ vendor's software.
 
 ## Data and licence
 
-PTB-XL from PhysioNet, CC BY 4.0. The PTB-XL+ feature sets are published by the same group; the
-three extraction programs are independent of this work and of each other. Code in this repository
-is under the licence in `LICENSE`.
+PTB-XL and PTB-XL+ are from PhysioNet, both under CC BY 4.0, and the three extraction programs
+are independent of this work and of each other. Code and prose here are under the licence in
+`LICENSE`, which is MIT. The dataset files and everything derived from them are not: they stay
+under CC BY 4.0. [`NOTICE.md`](NOTICE.md) says which files those are, gives the citations the
+licence requires, and records exactly what the redistributed metadata contains.
 
 The 2022 work was graduate research practice at the School of Computer Science and Engineering,
 South China University of Technology, March to June 2022. It was assessed as coursework and was
