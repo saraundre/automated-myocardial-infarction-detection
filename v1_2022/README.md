@@ -30,6 +30,13 @@ So that "unmodified" is a claim you can trust, here is exactly what was changed 
    number. The numbers it reported are reproduced below and quoted throughout
    `../report/REPORT.md`, so nothing load-bearing is missing. It is available on request.
 
+All three were applied to the whole history, not only to the files you are reading. Check out the
+first commit from August 2022 and you get the cleaned notebooks, because a removed identifier that
+stays reachable by commit hash has not been removed. The original files are kept privately and are
+not published. Everything else in those commits is exactly as it was: the dates, the authorship and
+every other file are untouched, and `git log --follow` traces either notebook from here back to
+2022.
+
 The four `.npy` arrays, which are the actual evidence, are byte-identical and untouched. They are
 also byte-identical to the arrays in the MIT licensed project these notebooks are adapted from, so
 they were committed in 2022 rather than generated then. [`../NOTICE.md`](../NOTICE.md) section 4
