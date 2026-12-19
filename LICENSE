@@ -22,11 +22,19 @@ SOFTWARE.
 
 ---
 
-SCOPE. This licence covers everything in this repository EXCEPT the contents
-of committed_arrays_2022/. That includes the three Python scripts, README.md,
-NOTICE.md, the four PNGs in figures/, results.json and duplication_rates.json.
+SCOPE. This licence covers this repository's own code and prose. That is the
+Python under analysis/ and v2_2026/src/, the two notebooks under v1_2022/Code/,
+report/REPORT.md, every README, NOTICE.md, requirements.txt, the computed
+results in JSON and the generated figures.
 
-It does NOT cover the contents of committed_arrays_2022/. Those four .npy files
-are Adapted Material derived from PTB-XL v1.0.1 (Wagner et al., PhysioNet) and
-carry that dataset's licence, Creative Commons Attribution 4.0 International
-(CC BY 4.0). See NOTICE.md for the attribution that licence requires.
+It does NOT cover the PTB-XL and PTB-XL+ material below, which keeps the
+licence those datasets were released under, Creative Commons Attribution 4.0
+International (CC BY 4.0):
+
+  v1_2022/committed_arrays/   The four .npy arrays, Adapted Material of PTB-XL.
+  v1_2022/ptbxl_metadata/     Two PTB-XL CSVs plus that release's own LICENSE.txt,
+                              redistributed byte for byte rather than adapted.
+  v2_2026/features.npz        Adapted Material of both PTB-XL and PTB-XL+.
+
+NOTICE.md carries the attribution CC BY 4.0 requires, with the citations and
+DOIs, and records what each of those files contains.
