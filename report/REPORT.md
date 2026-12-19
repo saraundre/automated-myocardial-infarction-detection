@@ -567,7 +567,12 @@ python v2_2026/src/train_arms.py clean
 
 `leakage_proof.py` needs nothing but the four committed `.npy` files, which are in this repository.
 It does not touch PhysioNet and does not run a notebook, so it is the check a reader can run
-without setting anything up.
+without setting anything up. It imports only numpy, scipy and scikit-learn.
+
+Two of the steps above need the PhysioNet download, in a `data/` directory beside this repository
+holding `ptbxl/` and `ptbxl_plus/`. `build_features.py` reads both to build the feature matrix, and
+`label_provenance.py` reads `ptbxl/ptbxl_database.csv` for the human-validation flags. The feature
+matrix is committed as `v2_2026/features.npz`, so every other step runs without that download.
 
 ## 9. Provenance
 

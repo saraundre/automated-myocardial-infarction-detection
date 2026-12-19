@@ -8,6 +8,27 @@ happened is largely solved. Saying *where* is the harder question and is the one
 The input is 36 numbers per record, not a waveform: Q-wave amplitude, T-wave amplitude and ST
 deviation, each measured on all 12 leads of an averaged beat.
 
+<details>
+<summary>The ten labels, what they mean, and how many records each has</summary>
+
+| code | infarct territory | five-region group | records |
+|---|---|---|---:|
+| NORM | normal ECG, no infarction | NORM | 9,516 |
+| IMI | inferior | IMI | 2,321 |
+| ASMI | anteroseptal | AMI | 1,879 |
+| ILMI | inferolateral | IMI | 392 |
+| AMI | anterior | AMI | 289 |
+| ALMI | anterolateral | AMI | 164 |
+| LMI | lateral | LMI | 132 |
+| IPLMI | inferoposterolateral | IMI | 50 |
+| IPMI | inferoposterior | IMI | 30 |
+| PMI | posterior | PMI | 14 |
+
+14,787 records in total. The right-hand column is why a single accuracy figure says so little
+here, and the third is the five-region grouping used further down.
+
+</details>
+
 This repository holds two versions of the same project. Version 1 is graduate research practice
 from 2022. Version 2 is a 2026 rebuild of the evaluation, on the same measurements, with the
 leakage removed and every record tested once.
@@ -21,12 +42,12 @@ leakage removed and every record tested once.
 You can confirm that in about ten seconds, using nothing but this repository:
 
 ```
-pip install -r requirements.txt
+pip install numpy scipy scikit-learn
 python analysis/leakage_proof.py
 ```
 
 It reads only the four `.npy` arrays version 1 committed in 2022. No PhysioNet download, no
-notebook to run, no network. It prints the duplicate count, the share of test rows that appear
+notebook to run, no network, and no `torch`. It prints the duplicate count, the share of test rows that appear
 verbatim in training, and the accuracy of a 1-nearest-neighbour lookup on the original split. That
 last number is **95.49%**: a lookup table with no training at all scores slightly above what the
 network reported.
@@ -96,10 +117,14 @@ on the territory.
 
 ### A recall of zero is not the same as noise
 
-When the ten-way model misses a rare territory, it usually misses into that territory's own
-anatomical neighbourhood. No IPMI record is ever labelled IPMI, yet 24 of the 30 are called IMI,
-which is the inferior territory IPMI belongs to. The rebuild measures this for the seven rare
-infarct classes, meaning every one except IMI and ASMI.
+For the five rare classes that sit inside a larger territory, the ten-way model misses mostly into
+that territory. Under the natural prior no IPMI record gets the IPMI label, yet 24 of the 30 are
+called IMI, the inferior territory IPMI belongs to. Across those five, 54% to 80% of records land
+in the right region while under 17% carry the exact code. Balanced class weights lift both ends:
+IPMI then reaches 96.7% within territory.
+
+LMI and PMI behave differently, because each is its own territory with nothing to be absorbed into.
+Their records mostly become NORM, 65 of the 132 LMI records among them.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="v2_2026/figures/territory_dark.png">
@@ -108,8 +133,8 @@ infarct classes, meaning every one except IMI and ASMI.
 
 Read that as a property of the label set and not as localisation skill. The credit is mostly
 absorption into whichever class of the territory is largest: 153 of the 289 AMI records are called
-ASMI. LMI and PMI are each their own territory, with nothing to be absorbed into, so they gain
-nothing here.
+ASMI. The figure shows GE 12SL features with a random forest at the natural prior; the rebuild
+measures the same thing for all seven rare infarct classes, meaning every one except IMI and ASMI.
 
 ### Five regions is the better-posed task
 
@@ -164,8 +189,8 @@ reported between 99.73% and 100.00%. The three left essentially unduplicated rep
 
 Holding the model fixed and changing only the split separates duplication from difficulty. One
 nearest-neighbour classifier at both ends: the seven duplicated classes fall by 11 to 19 points,
-and the three that were never duplicated move by +1, +1 and +2. Deduplication is not simply making
-the task harder for everybody.
+and the three left essentially unduplicated move by +1, +1 and +2. Deduplication is not simply
+making the task harder for everybody.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="analysis/figures/reported_vs_honest_dark.png">
