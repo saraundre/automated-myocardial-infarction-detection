@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite it as below."
+title: "Myocardial infarction localisation from 12-lead ECG, audited and rebuilt"
+abstract: >-
+  Deciding which region of the heart an infarction affected from a resting
+  12-lead ECG, over the ten outcomes PTB-XL labels. The repository holds two
+  versions of one project. The 2022 version reported 95.21 per cent accuracy,
+  which is an artefact: its oversampling ran before the train/test split, so
+  70.1 per cent of its test rows are bitwise copies of training rows. The 2026
+  version re-evaluates the same measurements with leave-one-fold-out over
+  PTB-XL's ten patient-disjoint folds, 14,787 records from 13,273 patients,
+  each tested once, and reports 82.94 per cent accuracy at a macro AUROC of
+  0.906 against a 64.35 per cent majority-class baseline. Both versions are
+  kept unmodified alongside the analysis that separates them.
+authors:
+  - family-names: Undre
+    given-names: Sara Sajid
+type: software
+repository-code: "https://github.com/saraundre/automated-myocardial-infarction-detection"
+license: MIT
+date-released: "2026-12-19"
+keywords:
+  - electrocardiography
+  - myocardial infarction
+  - data leakage
+  - reproducibility
+  - PTB-XL
